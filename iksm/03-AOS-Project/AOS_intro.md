@@ -1,12 +1,12 @@
 # AOS（Agent Operation System）系统介绍
 
-> 来源：zhenggsh/AOS `mydoc/AOS_intro.md`（master，commit `cd2fc6f947fc74b3f97842505f7a8d69d6ede027`，提交说明 intro1，2026-11-16 22:20 Asia/Shanghai；文档版本 V1.0，编制日期 2026-11-09）
+> 来源：zhenggsh/AOS `mydoc/AOS_intro.md`（master，commit `a3dfbfa749dbc75789a2c7caa044f5b043a24d08`，提交说明 logo，2026-12-01 21:10 Asia/Shanghai；文档版本 V1.0，编制日期 2026-11-09）
 > 适用读者：产品、架构、后端、前端、平台工程、安全与测试人员
 > 上位文档：《AOS（Agent Operation System）企业级智能体平台设计——基于 Qwen Code CLI》V1.2、《AOS MVP 系统生成实施规范》V1.0
-> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。三段 mermaid 源码按上游保留。配图沿用本目录 `files/`（与上游 `mydoc/files/` 同一套截图，树 `054d257b26103c72a2ab0c57e7c4f2ae38986773`，本次不重写），正文两处图片使用从本文件可解析的相对路径。§1.2 第 3 点按上游改为「独立的监控运营」，句末「支持计费数据支持！！。」按原文收录，不扩写成计费系统。§1.4 写明不交付的能力标为未实现、不在 MVP。上游 §3.2「执行引擎（execution_engine）」后没有展开，此处不补写。不补充上游未写的功能，也不把建设目标写成已交付能力。
+> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。三段 mermaid 源码按上游保留（运行时序图已按上游更新）。配图沿用本目录 `files/`（与上游 `mydoc/files/` 同一套截图，树 `054d257b26103c72a2ab0c57e7c4f2ae38986773`，本次不重写），正文两处图片使用从本文件可解析的相对路径。§1.2 第 3 点句末「支持计费数据支持！！。」按原文收录，不扩写成计费系统。§1.4 写明不交付的能力标为未实现、不在 MVP。§1.2 增补运行工作台双入口；§2.2 增补临时切换模型／底座、嵌入工作台、系统风格；新增 §3.3 Docker 沙箱隔离与执行引擎，原 §3.3／§3.4 顺延为 §3.4／§3.5；新增 §6 运行与维护（§6.2 含 `AOS_CREDENTIAL_KEK`）。上游已去掉原 §5.5 常用命令，此处不保留。原 §6 数据结构、§7 安全红线顺延为 §7、§8。同提交新增的 `app/public/aos-logo.png` 本文未引用，不收录。不补充上游未写的功能，也不把建设目标写成已交付能力。
 > 配图：`files/定义中心-测试.png`、`files/运行中心-运行.png` 为正文引用。`files/定义中心-模型.png` 为同目录相关截图，正文未引用，不单列成一节。
 
-本文用于整体介绍 AOS 系统：先说明建设背景与目标，再逐模块说明四个组成部分的职责与边界，最后给出系统架构、目录结构、技术栈和核心数据结构。
+本文用于整体介绍 AOS 系统：先说明建设背景与目标，再逐模块说明四个组成部分的职责与边界，最后给出系统架构、目录结构、技术栈、运行与维护和核心数据结构。
 
 ---
 
@@ -24,12 +24,32 @@
 ### 1.2 设计立场
 
 AOS（Agent Operation System）以 **Qwen Code CLI 0.26.4** 作为企业智能体执行底座，构建一套**企业多租户的智能体运营平台**。核心设计立场：
-
 1. **设计与运行分离**：设计模块专注于智能体能力开发的集成，可进行有限的测试；运行模块负责智能体执行的管控、沙箱、审批、记忆和迭代等；
 2. **独立的后台运行**：后台智能体不依赖于Web运行，可实现快速的移植、后台能力定制与封装、实现企业级的智能体运行管理。
 3. **独立的监控运营**：使用同一的后台监控智能体运行状态、资源用量、异常事件等，提供统一的界面与接口，支持计费数据支持！！。
+4. **运行工作台双入口**：同一套 Agent 工作台能力，支持「控制台内访问」与「独立无壳访问」两种方式，便于运营人员在完整三中心里操作，也便于业务系统用绝对 URL 嵌入或单独打开。
 
-> 第 1 条里的「记忆」是立场用词。§1.4 写明企业长期记忆不交付，该项未实现、不在 MVP。第 3 条标题改为「独立的监控运营」；「使用同一的后台」与句末「支持计费数据支持！！。」按上游原文保留，后者不扩写成已交付的计费系统。
+**方式一 · 控制台内访问（带壳）**：经运行中心顶栏／侧栏进入，保留三中心导航与系统风格切换。
+
+```text
+http://127.0.0.1:3000/run/agents/<agentId>
+# 样例
+http://127.0.0.1:3000/run/agents/b027ed98-1a8c-4f12-bd16-aa659ea00c21
+```
+
+**方式二 · 独立无壳访问（嵌入／单独打开）**：不渲染顶栏与中心侧栏，全视口仅工作台；复用同源会话 Cookie，未登录先登录再回跳原 URL；无跨中心主导航。可选 `conversationId` 深链到指定任务。本地开发请用 `http://127.0.0.1:3000`（Vite 绑定 IPv4）。
+
+```text
+http://127.0.0.1:3000/run/embed/agents/<agentId>
+http://127.0.0.1:3000/run/embed/agents/<agentId>?conversationId=<conversationId>
+# 样例
+http://127.0.0.1:3000/run/embed/agents/b027ed98-1a8c-4f12-bd16-aa659ea00c21
+http://127.0.0.1:3000/run/embed/agents/b027ed98-1a8c-4f12-bd16-aa659ea00c21?conversationId=84306687-6aa9-4855-81b0-f28ed01041c5
+```
+
+两种方式共用同一工作台与 `/api/v1` 控制面；独立页本阶段不做跨站匿名令牌，需同站或先完成登录。
+
+> 第 1 条里的「记忆」是立场用词。§1.4 写明企业长期记忆不交付，该项未实现、不在 MVP。第 3 条「使用同一的后台」与句末「支持计费数据支持！！。」按上游原文保留，后者不扩写成已交付的计费系统。第 4 条「运行工作台双入口」及两种 URL 按上游原文收录。
 
 ### 1.3 建设目标
 
@@ -38,13 +58,13 @@ AOS（Agent Operation System）以 **Qwen Code CLI 0.26.4** 作为企业智能�
 | 统一模型接入 | 租户管理员在 Web 配置多个 OpenAI 兼容模型端点、模型与凭证，并对智能体授权使用 |
 | 工作区隔离 | 每个智能体独立、持久、可版本化的运行目录，租户之间不可互访 |
 | 多模式编排 | 实现多种模式的智能体编排，包括顺序、并行、条件、循环、ReAct、Plan-Execute 等模式。其中 Plan-Execute 见 §1.4，未实现、不在 MVP；顺序、并行、条件、循环、ReAct 只记为建设目标，不记为已交付能力 |
-| 工具集成 | 集成各种形式的外部能力，包括公开的API，MCP接口，业务自定义接口等 |
+| 工具集成 | 集成各种形式的外部能力，包括公开的API，MCP接口，业务自定义接口等|
 | 能力开放 | 智能能力通过接口对外提供，实现开放的对外赋能 |
 | 独立运行包 | 每个 Agent 输出为完整目录＋文件，不依赖 Web 进程即可交互执行 |
 
 ### 1.4 首版边界
 
-AOS MVP 聚焦基础闭环的完整实现。下列能力**不交付，未实现，不在 MVP**：多 Agent 自动编排、Plan-Execute、Reflexive Agent、RAG、企业长期记忆、Workflow、跨 Runner 高可用、Responses API，以及 Anthropic／Gemini 原生协议。数据模型保留 `pattern`、`protocol` 等扩展字段，但 API 拒绝非 MVP 值，这些字段不显示为已可用功能。
+AOS MVP 聚焦基础闭环的完整实现。下列能力**不交付，未实现，不在 MVP**：多 Agent 自动编排、Plan-Execute、Reflexive Agent、RAG、企业长期记忆、Workflow、跨 Runner 高可用、Responses API 以及 Anthropic／Gemini 原生协议。数据模型保留 `pattern`、`protocol` 等扩展字段，但 API 拒绝非 MVP 值，不显示为已可用功能。
 
 ---
 
@@ -75,7 +95,7 @@ flowchart LR
 | 工具注册 | REST、MCP（stdio／HTTP／SSE）工具注册、版本、试运行与文件化调用留痕 |
 | Skill 管理 | 上传、校验、版本、绑定、原子同步与漂移检测 |
 | Agent 定义 | 草稿编辑、配置版本、绑定模型／工具／Skill、生成参数「模型默认 ⊕ Agent 覆盖」 |
-| 开发测试 | 在定义中心内直接发起测试会话，查看脱敏原始报文与结构化调用链 |
+| 开发测试 | 在定义中心内直接发起测试会话；可选执行档位 **快速／完整**（压低或保留工具／轮次预算），查看结构化调用链 |
 | 发布 | 版本化发布为不可变 Agent Package，支持激活与回滚 |
 
 **边界**：不直接执行正式 Run，不向草稿暴露生产凭证。
@@ -84,19 +104,23 @@ flowchart LR
 
 ### 2.2 运行中心（Runtime）
 
-**职责**：面向最终用户的 Agent 与会话运行，采用「单 Agent 专属工作台」布局（左侧功能与任务区、中间对话主区、右侧本地目录与工具区，两侧栏均可收缩）。
+**职责**：面向最终用户的 Agent 与会话运行，采用「单 Agent 专属工作台」布局（左侧功能与任务区、中间对话主区、右侧本地目录与工具区；两侧栏可**完全隐藏**，问答区顶栏一键恢复）。
 
 | 能力 | 说明 |
 | --- | --- |
 | Agent 中心 | 列出当前租户有权访问、包状态为 `READY`/`ACTIVE` 的 Agent；选择 Agent 发起或继续会话 |
 | 对话运行 | 每轮创建 Run，SSE 增量推送文本与工具状态，支持取消与显式重试 |
 | 会话恢复 | 通过显式 `session_id` 映射恢复上下文，不使用「最近会话」代替 |
-| 临时切换模型 | 会话内可临时选择本次 Run 使用的模型，写入本次 Run 快照，**不改动已发布 Package** |
+| 临时切换模型／底座 | 会话内可临时选择本次 Run 的模型与执行底座（`qwen_cli`／`direct_llm`），写入本次 Run 快照，**不改动已发布 Package** |
 | 调用链回放 | 执行中实时展示过程摘要与调用链；已完成的回复双击「ASSISTANT」标题可恢复查看调用历史详情 |
 | 审批 | 高风险操作转为人工审批，运行中心引导跳转审批中心并在通过后「继续执行」 |
 | 工作目录 | 只读浏览智能体工作区文件，支持文本原位预览与下载 |
+| 嵌入工作台 | 无壳 URL `/run/embed/agents/{agentId}`（可选 `?conversationId=`）；复用会话 Cookie，未登录回跳原 URL；无跨中心主导航 |
+| 系统风格 | 顶栏可切换蓝底（`theme-azure`）／白底（`theme-light`），偏好写入 `localStorage` |
 
-**边界**：不展示默认完整开发报文，不直接扫描未授权目录。
+**嵌入示例**（同源已登录或先登录）：`https://<host>/run/embed/agents/<agentId>?conversationId=<可选>`
+
+**边界**：不展示默认完整开发报文，不直接扫描未授权目录；嵌入页不做跨站匿名令牌。
 
 ### 2.3 运维中心（Ops）
 
@@ -120,7 +144,7 @@ flowchart LR
 
 - **形态**：目录＋文件＋本地启动入口（`bin/agent.sh` 与纯标准库 CLI `bin/aos_agent.py`），**不依赖三个 Web 中心、平台数据库或消息队列**。
 - **可移植性**：包内包含定义、项目指令、非敏感配置、工具描述、协议适配器、Skill、测试与版本元数据；**不携带**明文密钥、其他租户数据、模型权重与宿主机沙箱策略。
-- **可扩展性**：支持提供命令行接口，实现能力的扩展与业务的定制。
+- **可扩展性**: 支持提供命令行接口，实现能力的扩展与业务的定制。
 
 ---
 
@@ -185,62 +209,99 @@ flowchart TB
 | `approval` | 18081 | 审批代理：在 Hook 内等待并返回明确的允许／拒绝 |
 | `mock` | 18082 | 独立 Mock LLM（OpenAI 兼容，用于无 Qwen/Docker 环境验证） |
 
-四个模块的启动方式（所有命令在 `app/` 目录下执行；前三个 Web 中心共用同一后端 `api` 角色，需先启动后端 :8000）：
 
-```bash
-# ── 定义中心 / 运行中心 / 运维中心（三中心 Web 前端）──
-# 开发模式：单一 Vite 开发服务器同时提供三个入口（:3000，/api 代理到 :8000）
-#   运行中心  http://localhost:3000/index.html
-#   定义中心  http://localhost:3000/definition.html
-#   运维中心  http://localhost:3000/ops.html
-npm install && npm run dev
-
-# 生产模式：按中心分别构建静态产物，由 nginx 托管（compose 中为 8081/8082/8083）
-npm run build:definition     # 产物 dist-definition/
-npm run build:runtime        # 产物 dist-runtime/
-npm run build:ops            # 产物 dist-ops/
-
-# ── 独立 Agent 运行后台（package-runtime，无 Web 依赖）──
-# 前提：已通过定义中心发布 Agent Package；在 Agent 包根目录内执行
-bin/agent.sh --version                   # 查看版本
-bin/agent.sh doctor                      # 环境与包完整性自检
-bin/agent.sh run --stdin --output jsonl  # 单轮执行（自动化推荐 --stdin）
-bin/agent.sh chat                        # 交互会话（需要 TTY）
-bin/agent.sh sessions list               # 查看会话
-```
 
 独立后台的模型接入为本地模式：`direct_upstream`（`AOS_MODEL_BASE_URL` + `AOS_MODEL_API_KEY`，非平台治理）或 `managed_gateway`（`AOS_GATEWAY_URL` + `AOS_MODEL_API_KEY`，本地受控凭证）。
 
-执行引擎（`execution_engine`）：
+### 3.3 Docker 沙箱隔离与执行引擎
 
-### 3.3 一次运行的完整链路
+智能体不只返回文本，还会通过工具改文件、跑命令、访问网络。AOS 把这类动作视为**不可信执行**，生产路径用 Docker 把「整段 Qwen CLI」关进沙箱，而不是让模型进程直接长在宿主机上。
+
+**生产为什么用 Docker**
+
+- Runner 通过宿主机 Docker socket 启动 whole-CLI 沙箱（镜像 `ghcr.io/qwenlm/qwen-code:0.26.4`，以 `sha256:` digest 锁定），不在容器内再跑 Docker daemon。
+- 沙箱提供文件系统与网络边界，工作区按租户／Agent 挂载；上游密钥不进沙箱，只经 Model Gateway 用短期令牌换入。
+- System Hook（PreToolUse 失败关闭）与资格探针在同一锁定环境内生效，版本与行为可复现。
+
+**不用 Docker（宿主直跑）会怎样**
+
+| 问题 | 说明 |
+| --- | --- |
+| 无隔离 | 工具／Shell 权限接近 Runner 进程账号，误触或越权可直接影响宿主机 |
+| 多租户难兜住 | 仅靠目录约定约束，进程一旦越界难以防跨租户读写 |
+| 易旁路安全门禁 | 关闭沙箱、`yolo`、无 Hook 宿主进程都会破坏「失败关闭」 |
+| 难复现／难验收 | 各机 Node／Qwen／依赖不一致；规范不承认无沙箱路径为验收通过 |
+
+**可插拔执行底座（`execution_backend`）与三条引擎（`execution_engine`）**
+
+用户／Package 可选择编排实现（定义中心测试页下拉；`GET /api/v1/execution-backends`）：
+
+| 底座 | 说明 |
+| --- | --- |
+| `qwen_cli`（默认） | 经 Qwen Headless 做 Agent 循环（工具／工作区／Hook）；再按环境落到下方引擎 |
+| `direct_llm` | 平台签发短期令牌后经 Gateway **单次**透传 chat/completions；**无工具、无 Qwen、无沙箱** |
+
+领取 Run 后，若底座为 `qwen_cli`（或未指定），再按环境选择引擎；界面以 `MOCK`／`DEV-HOST`／沙箱／`direct_llm` 区分：
+
+| 引擎 | 何时使用 | Docker | 说明 |
+| --- | --- | --- | --- |
+| `mock_embedded` | 默认预览：未开 `dev_host`、也未 `AOS_QWEN_REQUIRED` | 不需要 | 内嵌剧本，不调上游；用于无 Qwen／无 Docker 验控制面 |
+| `dev_host` | `AOS_ENV=development` 且显式 `AOS_DEV_HOST_EXECUTION=true`，模型为非 Mock | 不需要 | 宿主直跑 Qwen 联调真实上游；Hook 仍强制；**非验收、生产严禁** |
+| `qwen_headless`（沙箱） | 生产：`AOS_QWEN_REQUIRED=true`，探针通过 | **需要** | 唯一生产／验收执行路径 |
+| `direct_llm` | 快照 `execution_backend=direct_llm` | 不需要 | 文本透传；诚实标记无沙箱 |
+
+因此：本地可以没有 Docker（Mock、`dev_host` 或 `direct_llm`）；**生产验收路径仍须 Docker 沙箱 + `qwen_cli`**。不得以关闭沙箱或宿主进程冒充生产执行。
+
+### 3.4 一次运行的完整链路
+
+从「用户点运行／测试」到「最终结论」，会穿过多层执行环境（直连聊天产品通常只有「前端 → 模型」）：
+
+| 环节 | 环境 | 做什么 |
+| --- | --- | --- |
+| 1 | 浏览器（定义中心测试／运行中心会话） | 提交 Prompt；轮询 Run 状态与调用链；SSE 订阅事件 |
+| 2 | 开发代理（Vite `:3000`） | `/api` 转到控制面 `:8000`（生产由 nginx 反代） |
+| 3 | 控制面 FastAPI | 鉴权／CSRF／幂等；创建 Conversation + Run + Attempt（`QUEUED`） |
+| 4 | 后台执行器 | 领取 Run；判定引擎（Mock／`dev_host`／沙箱）；探针、物化 Release、签发短期令牌 |
+| 5 | Qwen Headless（宿主或沙箱内） | Agent 循环：规划 → 多次调模型 → 可能调工具；Prompt 经 stdin |
+| 6 | Model Gateway（常与 API 同进程） | 校验短期令牌；内存解密上游 Key；转发 `/v1/chat/completions` |
+| 7 | 上游模型（如 DeepSeek） | 每次 chat completions 推理（一轮用户提问常对应**多次**上游调用） |
+| 8 | Hook／Node（有工具时） | PreToolUse 失败关闭；高风险走审批代理 |
+| 9 | 事件事实源 + 前端时间线 | 持久事件边读边写；界面按 DB／SSE 推进；终态后出结论 |
 
 ```mermaid
 sequenceDiagram
-    participant W as 运行中心
+    participant W as 浏览器（运行／测试）
     participant A as 控制面 /api/v1
     participant X as 执行器
     participant G as Model Gateway
-    participant Q as Qwen 沙箱
+    participant Q as Qwen Headless
+    participant U as 上游模型
     participant H as 审批 Hook / 代理
 
-    W->>A: POST /conversations/{id}/runs (含 model_id)
-    A->>A: 校验模型 → 解析 Agent Package → 合并快照
-    A-->>W: 201 Run(QUEUED) + 幂等键
-    X->>A: 领取 QUEUED Run
-    X->>X: 物化 Release（settings.json 钉 Gateway + 同步模型）
-    X->>Q: 启动 Headless Qwen（stdin 传 Prompt）
-    Q->>G: 携带短期令牌请求模型
-    G->>G: 换取上游凭证，采集原始报文
-    Q-->>X: stream-json 事件
-    Q->>H: PreToolUse 高风险 → ask
-    H-->>Q: allow / deny（失败关闭）
-    X->>A: 归一化事件写文件事实源 + DB 投影
-    A-->>W: SSE 增量推送（支持 Last-Event-ID 重放）
+    W->>A: POST runs 或 agents/{id}/tests
+    A->>A: Package 快照 + 幂等 → QUEUED
+    A-->>W: 201 Run
+    X->>A: 领取 Run
+    X->>X: 探针 / 物化 Release / 短期令牌
+    X->>Q: 启动 Headless（stdin Prompt）
+    loop Agent 多轮
+        Q->>G: 短期令牌 + chat/completions
+        G->>U: 注入上游 Key 转发
+        U-->>G: 流式／JSON 响应
+        G-->>Q: 透传
+        opt 工具调用
+            Q->>H: PreToolUse
+            H-->>Q: allow / deny
+        end
+        Q-->>X: stream-json（边读边写持久事件）
+        A-->>W: SSE／轮询看到调用链推进
+    end
     X->>A: 终态（单 Attempt 单终态）
 ```
 
-### 3.4 关键运行机制
+**体感耗时大致分布（`dev_host` 联调）**：固定前置（探针／物化／令牌）通常亚秒～1 秒；墙钟大头在 **Qwen 多轮 + 上游推理（及工具）**；定义中心「快速」档通过降低 `--max-tool-calls`／`--max-session-turns` 压缩联调时间。持久事件不含逐字 `assistant.delta`，避免千级落盘拖住终态。
+
+### 3.5 关键运行机制
 
 | 机制 | 说明 |
 | --- | --- |
@@ -312,7 +373,7 @@ f:\12-PROGRAM\AOS
     │   └── settings/             settings.json 模板
     ├── acceptance/               run_acceptance.py（PASS/FAIL/SKIP 如实报告）
     ├── deploy/                   前端 Dockerfile 与 nginx.conf
-    ├── scripts/                  e2e_preview.py（真实 HTTP 闭环）
+    ├── scripts/                  e2e_preview.py；latency_probe.py（多用例延迟探测）
     ├── Dockerfile                平台动态预览镜像
     ├── docker-compose.yml        生产基线
     └── Makefile                  全部运维入口
@@ -355,38 +416,106 @@ f:\12-PROGRAM\AOS
 - **MCP 适配器**：Node.js CommonJS（`.cjs`），把 REST 工具暴露为 stdio MCP。
 - **System Hook**：Node.js（`.cjs`），`PreToolUse` 失败关闭；PostTool 记录证据。
 
-### 5.5 常用命令
+---
 
-```bash
-cd app                                   # 所有命令在 app/ 下执行
-npm install && python3 -m pip install -r backend/requirements.txt
-python3 -m uvicorn app.main:app --app-dir backend --reload --port 8000   # 后端
-npm run dev                              # 前端 :3000
+## 6. 运行与维护
 
-npm run check && npm run build           # 前端类型检查 + 构建
-cd backend && python3 -m unittest discover -s tests -v   # 后端测试
-python3 -m unittest discover -s package-runtime/tests -v # CLI/适配器测试
-node sandbox/probe/hook_behavior_probe.cjs               # Hook 探针
-python3 acceptance/run_acceptance.py                     # P0 验收
+以下命令均在 `app/` 目录执行。演示账号：`admin` / `AOS-demo-2026!`。
 
-# Compose / Makefile
-make configure / build / up / test / acceptance / backup / doctor / down
+**建议固定 `AOS_CREDENTIAL_KEK`**：未显式设置时开发重启会轮换进程内随机 KEK，已存上游密钥会解不开，需到定义中心重新保存 API Key。
+
+### 6.1 日常开发（Mock，不调上游）
+
+先开后台，再开前台。页面上会显示 `MOCK`。
+
+```powershell
+# 终端 1 · 后台
+$env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
+python -m uvicorn app.main:app --app-dir backend --reload --port 8000
+
+# 终端 2 · 前台
+npm run dev
 ```
 
-> 演示账号：`admin` / `AOS-demo-2026!`（仅本地开发，生产必须替换）。
-> 真实 Qwen、Docker、PostgreSQL、备份恢复用例必须在目标 Linux 环境执行；本机 Mock 测试通过不代表外部资格验收完成。
+| 中心 | 地址 |
+| --- | --- |
+| 运行中心 | http://localhost:3000/index.html |
+| 定义中心 | http://localhost:3000/definition.html |
+| 运维中心 | http://localhost:3000/ops.html |
+
+### 6.2 联调真实模型（本机有 qwen、无 Docker）
+
+`AOS_QWEN_VERSION` 须与 `qwen --version` 一致。若本机 `qwen` 不在默认 PATH，把安装目录的 `bin` 加进 PATH（Windows 常见：`%LOCALAPPDATA%\qwen-code\bin`）。启动后若密钥曾因 KEK 轮换失效，到定义中心重新保存一次上游 API Key；页面应显示 `DEV-HOST`。
+
+```powershell
+# 终端 1 · 后台（热重载，改代码自动重启）
+$env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
+$env:AOS_DEV_HOST_EXECUTION = "true"
+$env:AOS_QWEN_VERSION = "0.26.4"   # 改成 qwen --version 的实际输出
+$env:Path = "$env:LOCALAPPDATA\qwen-code\bin;" + $env:Path
+python -m uvicorn app.main:app --app-dir backend --reload --port 8000
+
+# 终端 2 · 前台
+npm run dev
+```
+
+**无热重载启动（推荐跑长测／延迟探测）**：`--reload` 在长 Run 中途改文件时可能卡死连接；压测或连续真实模型测试可去掉 `--reload`：
+
+```powershell
+$env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
+$env:AOS_DEV_HOST_EXECUTION = "true"
+$env:AOS_QWEN_VERSION = "0.26.3"
+$env:Path = "$env:LOCALAPPDATA\qwen-code\bin;" + $env:Path
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+**定义中心测试**：可选**执行底座**（`qwen_cli`｜`direct_llm`）与 **Qwen 档位**「快速／完整」（仅 `qwen_cli` 有意义；`execution_profile`：`quick`｜`full`）。
+
+**可选：多用例延迟探测**（需已按上文开好 `dev_host` 后台）：
+
+```powershell
+python scripts/latency_probe.py --cases text,math,stock --profile quick --timeout 480 --json-out data/latency-report.json
+```
+
+### 6.3 独立 Agent 包（不依赖 Web）
+
+在已发布的 Agent 包根目录执行：
+
+```powershell
+python bin/aos_agent.py doctor
+python bin/aos_agent.py run --stdin --output jsonl
+python bin/aos_agent.py chat
+```
+
+### 6.4 构建静态包（交付／nginx，日常调试不用）
+
+```powershell
+npm run build:definition   # → dist-definition/
+npm run build:runtime      # → dist-runtime/
+npm run build:ops          # → dist-ops/
+```
+
+### 6.5 查问题看哪里
+
+| 场景 | 看哪里 |
+| --- | --- |
+| 接口报错、登录、凭证 | 后台终端输出 |
+| 页面／编译／代理 | 前台终端输出 |
+| 某次 Run 过程 | 运维中心「运行证据」，或 `data/agent-data/.../runs/<Run>/events.jsonl` |
+| 工具调用细节 | 同 Agent 下 `logs/tools/...` |
+| 谁改了配置／审批 | 运维中心「审计」 |
 
 ---
 
-## 6. 数据结构
+## 7. 数据结构
 
-### 6.1 存储策略
+### 7.1 存储策略
 
 - **可移植约束**：UUID 以 36 字符字符串存储；JSON 以文本存储（自定义 `JSONField`）；枚举由应用层保证 CHECK 语义；时间统一存 naive UTC，输出转 RFC 3339。
 - **双载体分工**：Agent 包、测试记录、工具日志与运行证据以**文件**为可迁移载体；**数据库**用于企业索引、权限、统计和检索。独立后台只依赖前者。
 - **事实源原则**：运行事件先写 append-only 文件事实源，再投影到 `run_event`；DB 不替代 Qwen 私有会话存储。
 
-### 6.2 核心表一览（24 张）
+### 7.2 核心表一览（24 张）
 
 | 分层 | 表 | 关键字段与说明 |
 | --- | --- | --- |
@@ -414,7 +543,7 @@ make configure / build / up / test / acceptance / backup / doctor / down
 | | `usage_ledger` | 用量：`input_tokens`、`output_tokens`、`cached_tokens`、`cost_microunits`、`gateway_request_id` |
 | | `idempotency_record` | 幂等：`(tenant, actor_key, route_key, idempotency_key)` 唯一，`request_hash`、`response_body` |
 
-### 6.3 核心对象层级
+### 7.3 核心对象层级
 
 ```text
 平台
@@ -435,11 +564,11 @@ make configure / build / up / test / acceptance / backup / doctor / down
 
 所有业务对象均带 `tenant_id`；跨租户共享内容使用独立 `platform` 作用域，经显式授权发布给租户。
 
-### 6.4 角色（RBAC）
+### 7.4 角色（RBAC）
 
 `tenant_admin`（租户管理员）、`agent_developer`（智能体开发者）、`agent_publisher`（发布者）、`agent_user`（普通使用者）、`approver`（审批人）、`ops_viewer`（运维只读）、`auditor`（审计员）。
 
-### 6.5 生成参数：模型默认 ⊕ Agent 覆盖
+### 7.5 生成参数：模型默认 ⊕ Agent 覆盖
 
 生成参数采用两层级合并，来源标记区分 `inherit`（继承模型默认或系统内置默认）与 `override`（Agent 覆盖）：
 
@@ -455,7 +584,7 @@ make configure / build / up / test / acceptance / backup / doctor / down
 
 ---
 
-## 7. 安全红线（摘要）
+## 8. 安全红线（摘要）
 
 - API Key 不进入 Release、前端、Qwen 配置或普通日志；**密钥接口不得回显**。
 - Prompt 通过 stdin 传递；**不修改 Qwen 私有 JSONL**。
