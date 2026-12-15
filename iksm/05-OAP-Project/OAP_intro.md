@@ -1,10 +1,10 @@
 # OAP（Ontology AI Platform）系统介绍
 
-> 来源：zhenggsh/OAP `mydoc/OAP_intro.md`（master，commit `cbe405a9dff4a10f7c26808ae2856c07a5e17ed2`，提交说明「intro min modify」，2026-11-15 17:31 Asia/Shanghai）
-> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。四段 mermaid 源码按上游原文保留。上游正文未引用图片，`mydoc/` 下也没有配图文件，故本目录不设 `files/`。不补充上游未写的功能。上游没有单列未实现清单，此处不另造未交付项。
+> 来源：zhenggsh/OAP `mydoc/OAP_intro.md`（master，commit `166336da8a75f290841f14cb25b20ccf35ef08b1`，提交说明「intro」，2026-12-15 22:02 Asia/Shanghai）
+> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。四段 mermaid 源码按上游原文保留。上游正文未引用图片。同一次提交在 `mydoc/files/` 增加了 PNG（tree `59c5ebeb51440c5ab04696be24df0de3207b1e2d`），但 `OAP_intro.md` 未引用这些文件，故本目录不设 `files/`，也不复制这些图片。不补充上游未写的功能。上游没有单列未实现清单，此处不另造未交付项。
 
 > OAP 是一个"企业业务本体 → 四类投射（文本 / 图库 / 推理 / Agent 对接）"的可视化工程平台。
-> 本文档从设计背景、设计理念、主要模块、系统架构、本体论体系以及本体与智能体的关系六个方面对 OAP 进行整体介绍。
+> 本文档从设计背景、设计理念、主要模块、系统架构、本体论体系、本体与智能体的关系以及运行与维护七个方面对 OAP 进行整体介绍。
 
 ---
 
@@ -296,3 +296,71 @@ flowchart TB
 4. **双向闭环**：Agent 通过工具调用 OAP 后端，可触发推理并把分级/合规结果回写业务库；本体的任何修订（编辑器保存 → 版本+1）都可经投射刷新同步到 Agent 侧三件套，实现"本体一改，全链路一致"。
 
 简言之：**没有本体的智能体只有通用智能，有了本体的智能体才具备企业专属的业务判断力**；OAP 正是把"建本体"和"接智能体"之间的翻译工程，做成了平台化的投射流水线。
+
+
+---
+
+## 七、运行与维护
+
+### 7.1 环境准备
+
+- **容器化运行（推荐）**：安装 Docker 与 Docker Compose，无需在本地安装 Node.js、Python 或数据库。
+- **本地开发**：Node.js 20+、Python 3.11+，以及可连接的 PostgreSQL 16 与 GraphDB 10.6（可通过 compose 仅启动依赖中间件）。
+
+### 7.2 系统启动
+
+**方式一：Docker Compose 一键启动（推荐）**
+
+在编排文件所在目录（`project/`）执行：
+
+```bash
+docker compose up --build -d
+```
+
+> 注：`docker compose` 为 Docker 20.10+ 内置的 Compose v2 插件写法；若本机安装的是旧版独立工具，对应命令为 `docker-compose up --build -d`（需确保 `docker-compose.yml` 所在目录正确）。
+
+该命令会启动 `postgres`（5432）、`graphdb`（7200）、`reasoner`（8100）、`backend`（3000）、`frontend`（8080）五个服务。首次启动时，后端会自动执行 Prisma 建表并写入样例业务数据与本体文件。
+
+| 入口 | 地址 |
+|---|---|
+| 前端页面 | http://localhost:8080 |
+| 后端 API | http://localhost:3000/api |
+| GraphDB 控制台 | http://localhost:7200（默认仓库 `oap`） |
+| 推理服务 | http://localhost:8100 |
+
+常用运维命令：
+
+```bash
+docker compose ps                 # 查看各服务运行状态
+docker compose logs -f backend    # 查看并跟踪指定服务日志
+docker compose restart backend    # 重启指定服务
+docker compose down               # 停止并移除容器（保留数据卷）
+```
+
+**方式二：本地开发模式启动**
+
+先启动依赖中间件，再分别启动后端、推理服务与前端：
+
+```bash
+# 1. 启动 PostgreSQL 与 GraphDB
+docker compose up -d postgres graphdb
+
+# 2. 后端（http://localhost:3000/api）
+cd backend && npm install && npx prisma generate
+npx prisma db push && npx prisma db seed
+npm run start:dev
+
+# 3. 推理服务（http://localhost:8100）
+cd reasoner && pip install -r requirements.txt
+ONTOLOGY_DIR=../ontology-assets uvicorn app.main:app --port 8100
+
+# 4. 前端（http://localhost:5173，已配置 /api 代理到 3000）
+cd frontend && npm install && npm run dev
+```
+
+### 7.3 日常维护
+
+1. **状态巡检**：通过前端「总览」页可直观查看后端、图库、推理服务等组件的健康状态；容器部署下也可结合 `docker-compose ps` 与日志命令排查异常。
+2. **本体更新与投射同步**：`ontology-assets/` 以只读卷挂载进容器。若直接修改挂载目录下的 `.ttl` 文件，需重启 `reasoner` 与 `backend` 使其重新加载；若通过平台「本体管理」页在线编辑保存，系统会自动递增版本号并保留历史，随后到各投射页面点击「刷新」，即可将变更同步到文本、图库、推理与 Agent 四类产物。
+3. **数据持久化与备份**：业务数据、本体版本和投射产物存储在 PostgreSQL 数据卷 `pgdata` 中，RDF 图数据存储在 GraphDB 数据卷 `graphdbdata` 中。常规 `docker-compose down` 不会清除数据；如需恢复出厂状态，可执行 `docker-compose down -v` 清空数据卷后再重新启动（系统将重新初始化样例数据）。生产使用时建议定期对 `pgdata` 做数据库备份。
+4. **变更回归验证**：修改平台代码或本体规则后，可分别运行后端 Jest（`cd backend && npm test`）、前端 Vitest（`cd frontend && npx vitest run`）和推理服务 pytest（`cd reasoner && python -m pytest tests/ -v`）进行回归测试。
