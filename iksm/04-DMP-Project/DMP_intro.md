@@ -79,35 +79,52 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
 ![模型配置](files/model.png)
 ### 3.4 工具中心
 
-版本化工具实例：`sqlite` / `graph` / `vector` / `rest` / `file` / `skill`。支持启用停用、默认参数、手动试跑、调用历史。MCP/CLI 类型创建返回 422（契约预留、未实现）。
+版本化工具实例：`sqlite` / `graph` / `vector` / `rest` / `file` / `skill` / `knowledge`。支持启用停用、默认参数、手动试跑、调用历史。知识库检索工具不在这里新建，由知识库页注册。MCP/CLI 类型创建返回 422（契约预留、未实现）。
 
 ![工具中心](files/tool_center.png)
 对应：`dmp/tool_catalog.py`、`dmp/tool_adapters.py`、`static/tools.js`。
 
-### 3.5 技能中心
+### 3.5 知识库
+
+把资料切成小块，先试检索，再注册成工具，给实验调用。入口在左侧「知识库」。
+
+1. **上传并切片。** 可上传 txt、md、csv、json、jsonl。选定切法后点「建立索引」；没建索引的文件不参与检索。
+   - **按行**：一行一块，适合 jsonl。
+   - **按条目**：规章里行首的「第×条」一条一块，可附上当前章名。
+   - **按关键词**：按关键字或正则切开。
+   - **按固定长度**：按字数切开，可设少量重叠。
+2. **检索测试。** 索引完成后，填写查询和 topK，选择关键词、向量或混合模式。填「条目或关键字」可以按条号直接找。
+3. **重排（可选）。** 在检索页填写外部重排服务的地址、模型名和密钥，检索时勾选「重排」。程序先取出一批候选，再按相关度排序并留下 topK。服务需提供 Cohere 格式的 `/rerank`。DMP 不自带重排模型。
+4. **注册到工具中心。** 每个知识库只注册一次，之后按钮显示「已注册」。实验里勾选该工具即可检索。重新建立索引后，已注册的工具自动改用新索引。
+
+索引存在本机 `data/knowledge.sqlite3`，原文在 `data/knowledge-files/`。默认嵌入是演示用的字符哈希，不是语义理解。不需要安装 Qdrant 或 PGVector。
+
+对应：`dmp/knowledge.py`、`static/knowledge.js`。
+
+### 3.6 技能中心
 
 技能是类型为 `skill` 的工具实例：以 `SKILL.md` 为核心的提示词包（zip 上传或粘贴新建）。模型只看到 name/description，调用时加载正文。勿在技能正文中写密钥（脱敏按字段名，认不出散文里的秘密）。
 
-### 3.6 文档中心与实验报告
+### 3.7 文档中心与实验报告
 
 - 文档：只读 `dmp-doc/` 下 Markdown，禁止路径穿越，渲染禁用原始 HTML。
 - 报告：根据**已结束运行**的存档生成 Markdown，不另调大模型；索引表 `experiment_reports`，文件在 `dmp-doc/reports/<run_id>/`。
 
 对应：`dmp/documents.py`、`dmp/reports.py`、`static/documents.js`、`static/reports.js`。
 
-### 3.7 执行引擎与 Worker
+### 3.8 执行引擎与 Worker
 
 - `dmp/engine.py`：`Context`（`ctx.llm` / `completion` / `agent` / `tool` / `parallel` / `check` / `file` / `memory_*`）、Demo 逻辑、会话镜像。
 - `dmp/worker.py`：子进程入口。网页路径 `python -m dmp.worker <run_id>`；目录路径 `--workspace` / `--standalone`。
 
-### 3.8 Workspace 导出与后台 CLI
+### 3.9 Workspace 导出与后台 CLI
 
 - `dmp/exporter.py`：实验 → `workspaces/<id>/`（AGENTS.md、SOUL.md、IDENTITY.md、workspace.json、model.json、tools/、skills/、secrets、vendored `dmp/`）。
 - `dmp/ws.py`：目录根单一入口（version / status / run / runs / logs / tool）。
 - `dmp/tool_cli.py`：外部 Agent 按调用名桥接工具。
 - `dmp/workspace_cli.py`：standalone 运行按 run id 幂等回导主库。
 
-### 3.9 存储与本机防护
+### 3.10 存储与本机防护
 
 - `dmp/store.py`：路径常量、SQLite WAL、建表、实验/项目落盘。
 - `dmp/app.py` 中间件 `local_guard`：仅 `127.0.0.1` / `localhost`；跨站 Origin 拒绝；非 GET 必须带启动时随机生成的 `X-DMP-Token`。
@@ -123,7 +140,7 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
         │  HTTP + local_guard + X-DMP-Token
         ▼
 dmp/app.py（FastAPI）
-  · 项目 / 实验 / 模型 / 工具 / 技能 / 文档 / 报告
+  · 项目 / 实验 / 模型 / 工具 / 知识库 / 技能 / 文档 / 报告
   · launch()：INSERT runs（脱敏 spec）→ 子进程
   · monitor：180 秒上限；取消则 kill 子进程
         │
@@ -138,7 +155,8 @@ dmp/engine.py · Context
   · 模型：httpx Chat Completions 或 Demo
   · 工具：tool_catalog 授权 + tool_adapters.REGISTRY
         │
-        ├─ data/dmp.sqlite3     权威记录
+        ├─ data/dmp.sqlite3          权威记录
+        ├─ data/knowledge.sqlite3    知识库索引
         ├─ workspaces/<实验ID>/  单向导出（会话、记忆、文件区）
         └─ dmp-doc/reports/      报告 Markdown
 ```
@@ -167,7 +185,8 @@ dmp/                   # 后端扁平模块
   store.py             # SQLite 与路径（ROOT / DATA / PROJECTS / WORKSPACES）
   templates.py         # 八种模式模板与 default_spec
   tool_catalog.py      # 工具实例、版本、脱敏、迁移
-  tool_adapters.py     # sqlite/graph/vector/rest/skill/file
+  tool_adapters.py     # sqlite/graph/vector/rest/skill/file/knowledge
+  knowledge.py         # 知识库切片、索引与检索
   exporter.py          # 实验 → workspace
   ws.py / tool_cli.py / workspace_cli.py
   reports.py / documents.py
@@ -200,7 +219,7 @@ workspaces/<实验ID>/
 | 语言 | Python 3（asyncio） | 标准库优先，单文件扁平模块 |
 | Web | FastAPI + Uvicorn | 无 Docker、无反向代理假设 |
 | 前端 | 原生 HTML/CSS/JS | 无 Node 构建、无前端框架；`tools.js` 等以 `// UI bindings` 分隔以便 `vm` 测试 |
-| 数据 | SQLite WAL | `dmp.sqlite3` 主库；`sandbox.sqlite3` 演示 SQL/图/向量 |
+| 数据 | SQLite WAL | `dmp.sqlite3` 主库；`knowledge.sqlite3` 知识库；`sandbox.sqlite3` 演示 SQL/图/向量 |
 | HTTP 客户端 | httpx | 模型与 REST/Neo4j/Qdrant |
 | 校验 | jsonschema | 工具参数与模型可见 schema |
 | 文档渲染 | markdown-it-py | 文档中心与报告 |
@@ -316,7 +335,11 @@ workspaces/<实验ID>/
 
 #### 工具适配结果
 
-`AdapterResult`：`value` / `request` / `response` / `usage` / `error`。REGISTRY：`sqlite`、`graph`、`vector`、`rest`、`skill`、`file`。
+`AdapterResult`：`value` / `request` / `response` / `usage` / `error`。REGISTRY：`sqlite`、`graph`、`vector`、`rest`、`skill`、`file`、`knowledge`。
+
+#### 知识库 `data/knowledge.sqlite3`
+
+知识库、文件、索引版本和切片。向量以小端 float32 存在切片表里，余弦在进程内计算。原文在 `data/knowledge-files/<库ID>/<文件ID>`。与 `sandbox.sqlite3` 里的演示向量无关。
 
 ---
 
@@ -349,3 +372,7 @@ python workspaces\<实验ID>\ws.py run
 | `dmp-doc/05-技能中心-Skills.md` | 技能包约定 |
 | `dmp-doc/03-Experiment-Reports.md` | 报告口径 |
 | `AGENTS.md` | 面向编码代理的模块与安全约定 |
+
+
+## 7. 下一步工作
+1. 探索RAG的切分配置（固定大小，按行切分）及其效果
