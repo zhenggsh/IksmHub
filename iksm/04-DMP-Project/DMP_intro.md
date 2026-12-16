@@ -1,8 +1,5 @@
 # DMP · Dive Model Platform 系统介绍
 
-> 来源：zhenggsh/DMP `mydoc/DMP_intro.md`（master，commit `7464a73eefb7724d4bf8616f0a9ed45d06a2aa41`，提交说明 add  dev_skill to save skills，2026-12-04 22:11 Asia/Shanghai）
-> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。配图在本目录 `files/`，与上游 `mydoc/files/` 为同一套 PNG（tree `42bf9121f6a9e2efe43d8196341c053391d67efd`：`workspace.png`、`invoke_history.png`、`model.png`、`tool_center.png`）。本次介绍为措辞修订，没有新图，`files/` 不重写，正文图片相对路径保持 `files/*.png`，从本文件可解析。上游没有 mermaid 代码块；§4.1 的运行时结构图、目录树和代码块按上游原文保留。上游标明的非目标保持未实现、未交付，不写成已上线能力：原生 Anthropic / Gemini 协议、Responses API、Token 流式展示、语音输入、自动语义评分、MCP/CLI 工具类型、用户认证与生产部署。开篇改为「打开大模型的调用过程……逐次分析」；去掉「内置 Demo 模型可离线体验，不请求真实大模型」一条。设计背景第 2 点按原文作「过程无法可见」，第 3 点按原文作「结果不能分析……无法会说记录」，原第 4 点「网页与后台脱节」上游已删除，此处不保留。同提交新增的 `dev_skills/` 目录本文未提及，不收录，也不写成已交付能力。不补充上游未写的功能。
-
 DMP 是一个**本机运行、单用户**的大模型调用探索与测试平台，打开大模型的调用过程，把每一次调用的原始请求、响应、耗时、Token 用量与校验结论逐次分析。
 
 - 访问地址：`http://127.0.0.1:8765`（仅本机）

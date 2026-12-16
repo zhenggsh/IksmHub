@@ -1,7 +1,4 @@
-# 知识通系统介绍
-
-> 来源：zhenggsh/math `mydoc/math_intro.md`（master，commit `ca118bfc4e9a895f9b76869173fb7beee81f8978`，提交说明 intro3，2026-11-17 21:07 Asia/Shanghai）
-> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。配图在本目录 `files/`，与上游 `mydoc/files/` 为同一套 PNG（tree `06979ebb579dd6804bcf578ca07f620685a1971b`：`ai_assistant.png`、`ai_assistant2.png`、`ai_study.png`、`book_details.png`、`books.png`、`study_mindmap.png`、`study_treeview.png`）。正文图片相对路径保持 `files/*.png`。上游正文把教材详情写成 `files/books_details.png`，目录里实际文件是 `book_details.png`（`books_` 里多写了一个 s）；本副本改为 `files/book_details.png`，使图片可解析。十一段 mermaid 源码按上游原文保留。源文明写「题库组卷、自动阅卷不在系统职责内」，保持为未实现、非职责，不写成已交付。§5.2 的本地演示账号按原文收录，不扩写成账号体系。不补充上游未写的功能。
+﻿# 知识通系统介绍
 
 知识通（仓库名 `math`）是面向高中数学的知识点学习系统。教师用文件维护教材大纲和讲解，学生按大纲学习并留下掌握反馈，系统据此做针对性推荐和学习分析。
 
