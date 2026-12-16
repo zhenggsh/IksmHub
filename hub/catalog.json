@@ -1,563 +1,573 @@
 {
-    "repo":  "zhenggsh/IksmHub",
-    "branch":  "master",
-    "htmlPreviewPrefix":  "https://htmlpreview.github.io/?",
-    "note":  "清单按 master 真实目录。2026-12-16：同步各仓 intro；PIS 默认 v1.3.0；OAP 默认 v1.1.0（含运维与新截图）；新增 07 OBA v1.0.0。规范见 docs/marp-slide-norms.md。 2026-12-16: DMP intro@bd09b7f → marp/output 004 v1.1.0 (3.5 知识库).",
-    "themes":  [
-                   {
-                       "id":  "01",
-                       "name":  "工作方法",
-                       "path":  "iksm/01-工作方法",
-                       "documents":  [
-                                         {
-                                             "title":  "工作方法论",
-                                             "path":  "iksm/01-工作方法/workmethod/工作方法论.md",
-                                             "html":  "output/001-工作方法/v1.0.0/slides.html",
-                                             "deckId":  "001",
-                                             "version":  "v1.0.0"
-                                         }
-                                     ],
-                       "files":  [
-                                     "iksm/01-工作方法/workmethod/工作方法论.md",
-                                     "iksm/01-工作方法/workmethod/wiz_imgloc.json",
-                                     "iksm/01-工作方法/workmethod/wiz_style.json",
-                                     "iksm/01-工作方法/workmethod/wiz_tree.json",
-                                     "iksm/01-工作方法/workmethod/wiz_tree2.json",
-                                     "iksm/01-工作方法/workmethod/wiz_tree_pretty.json",
-                                     "iksm/01-工作方法/workmethod/工作方法论_files/099958b9-ec21-4ca3-8618-8105a3ca2528.png",
-                                     "iksm/01-工作方法/workmethod/工作方法论_files/c3b7c746-e1fa-4bf7-a976-6874c10c67eb.png",
-                                     "iksm/01-工作方法/workmethod/工作方法论_files/dade8374-db2a-4d25-bf0a-555756408a29.png",
-                                     "iksm/01-工作方法/workmethod/工作方法论_files/eff1ff1f-f0cb-499c-9928-828113035003.png"
-                                 ]
-                   },
-                   {
-                       "id":  "02",
-                       "name":  "PIS Project",
-                       "path":  "iksm/02-PIS-Project",
-                       "documents":  [
-                                         {
-                                             "title":  "Project InSight（PIS）",
-                                             "path":  "iksm/02-PIS-Project/PIS_intro.md",
-                                             "html":  "output/002-PIS-Project/v1.3.0/slides.html",
-                                             "deckId":  "002",
-                                             "version":  "v1.3.0",
-                                             "exports":  [
-                                                             {
-                                                                 "version":  "v1.0.0",
-                                                                 "html":  "output/002-PIS-Project/v1.0.0/slides.html"
-                                                             },
-                                                             {
-                                                                 "version":  "v1.1.0",
-                                                                 "html":  "output/002-PIS-Project/v1.1.0/slides.html"
-                                                             },
-                                                             {
-                                                                 "version":  "v1.2.0",
-                                                                 "html":  "output/002-PIS-Project/v1.2.0/slides.html"
-                                                             },
-                                                             {
-                                                                 "version":  "v1.3.0",
-                                                                 "html":  "output/002-PIS-Project/v1.3.0/slides.html"
-                                                             }
-                                                         ]
-                                         }
-                                     ],
-                       "files":  [
-                                     "iksm/02-PIS-Project/PIS_intro.md",
-                                     "iksm/02-PIS-Project/files/gatt.png",
-                                     "iksm/02-PIS-Project/files/project-info.png",
-                                     "iksm/02-PIS-Project/files/wps.png"
-                                 ]
-                   },
-                   {
-                       "id":  "03",
-                       "name":  "AOS Project",
-                       "path":  "iksm/03-AOS-Project",
-                       "documents":  [
-                                         {
-                                             "title":  "AOS（Agent Operation System）系统介绍",
-                                             "path":  "iksm/03-AOS-Project/AOS_intro.md",
-                                             "html":  "output/003-AOS-Project/v1.2.0/slides.html",
-                                             "deckId":  "003",
-                                             "version":  "v1.2.0",
-                                             "exports":  [
-                                                             {
-                                                                 "version":  "v1.0.0",
-                                                                 "html":  "output/003-AOS-Project/v1.0.0/slides.html"
-                                                             },
-                                                             {
-                                                                 "version":  "v1.1.0",
-                                                                 "html":  "output/003-AOS-Project/v1.1.0/slides.html"
-                                                             }
-                                                         ]
-                                         }
-                                     ],
-                       "files":  [
-                                     "iksm/03-AOS-Project/AOS_intro.md",
-                                     "iksm/03-AOS-Project/files/定义中心-模型.png",
-                                     "iksm/03-AOS-Project/files/定义中心-测试.png",
-                                     "iksm/03-AOS-Project/files/运行中心-运行.png"
-                                 ]
-                   },
-                   {
-                       "id":  "04",
-                       "name":  "DMP Project",
-                       "path":  "iksm/04-DMP-Project",
-                       "documents":  [
-                                         {
-                                             "title":  "DMP · Dive Model Platform 系统介绍",
-                                             "path":  "iksm/04-DMP-Project/DMP_intro.md",
-                                             "html":  "output/004-DMP-Project/v1.1.0/slides.html",
-                                             "deckId":  "004",
-                                             "version":  "v1.1.0"
-                                         }
-                                     ],
-                       "files":  [
-                                     "iksm/04-DMP-Project/DMP_intro.md",
-                                     "iksm/04-DMP-Project/files/invoke_history.png",
-                                     "iksm/04-DMP-Project/files/model.png",
-                                     "iksm/04-DMP-Project/files/tool_center.png",
-                                     "iksm/04-DMP-Project/files/workspace.png"
-                                 ]
-                   },
-                   {
-                       "id":  "05",
-                       "name":  "OAP Project",
-                       "path":  "iksm/05-OAP-Project",
-                       "documents":  [
-                                         {
-                                             "title":  "OAP（Ontology AI Platform）系统介绍",
-                                             "path":  "iksm/05-OAP-Project/OAP_intro.md",
-                                             "html":  "output/005-OAP-Project/v1.1.0/slides.html",
-                                             "deckId":  "005",
-                                             "version":  "v1.1.0",
-                                             "exports":  [
-                                                             {
-                                                                 "version":  "v1.0.0",
-                                                                 "html":  "output/005-OAP-Project/v1.0.0/slides.html"
-                                                             },
-                                                             {
-                                                                 "version":  "v1.1.0",
-                                                                 "html":  "output/005-OAP-Project/v1.1.0/slides.html"
-                                                             }
-                                                         ]
-                                         }
-                                     ],
-                       "files":  [
-                                     "iksm/05-OAP-Project/OAP_intro.md",
-                                     "iksm/05-OAP-Project/files/oap_app_agent.png",
-                                     "iksm/05-OAP-Project/files/oap_app_graph_agent.png",
-                                     "iksm/05-OAP-Project/files/oap_app_graph_sparql.png",
-                                     "iksm/05-OAP-Project/files/oap_app_reasoner.png",
-                                     "iksm/05-OAP-Project/files/oap_app_reasoner3.png",
-                                     "iksm/05-OAP-Project/files/oap_app_text.png",
-                                     "iksm/05-OAP-Project/files/oap_app_text_agent.png",
-                                     "iksm/05-OAP-Project/files/oap_app_vector_graph_reasoner.png",
-                                     "iksm/05-OAP-Project/files/oap_datamodel.png",
-                                     "iksm/05-OAP-Project/files/oap_homepage.png",
-                                     "iksm/05-OAP-Project/files/oap_ontology_core.png",
-                                     "iksm/05-OAP-Project/files/oap_ontology_index.png",
-                                     "iksm/05-OAP-Project/files/oap_ontology_metrics.png",
-                                     "iksm/05-OAP-Project/files/oap_ontology_rules.png",
-                                     "iksm/05-OAP-Project/files/oap_transfer_agent.png",
-                                     "iksm/05-OAP-Project/files/oap_transfer_graph.png",
-                                     "iksm/05-OAP-Project/files/oap_transfer_reasoner.png",
-                                     "iksm/05-OAP-Project/files/oap_transfer_text.png"
-                                 ]
-                   },
-                   {
-                       "id":  "06",
-                       "name":  "知识通",
-                       "path":  "iksm/06-math-Project",
-                       "documents":  [
-                                         {
-                                             "title":  "知识通系统介绍",
-                                             "path":  "iksm/06-math-Project/math_intro.md",
-                                             "html":  "output/006-math-Project/v1.0.0/slides.html",
-                                             "deckId":  "006",
-                                             "version":  "v1.0.0"
-                                         }
-                                     ],
-                       "files":  [
-                                     "iksm/06-math-Project/math_intro.md",
-                                     "iksm/06-math-Project/files/ai_assistant.png",
-                                     "iksm/06-math-Project/files/ai_assistant2.png",
-                                     "iksm/06-math-Project/files/ai_study.png",
-                                     "iksm/06-math-Project/files/book_details.png",
-                                     "iksm/06-math-Project/files/books.png",
-                                     "iksm/06-math-Project/files/study_mindmap.png",
-                                     "iksm/06-math-Project/files/study_treeview.png"
-                                 ]
-                   },
-                   {
-                       "id":  "07",
-                       "name":  "OBA Project",
-                       "path":  "iksm/07-OBA-Project",
-                       "documents":  [
-                                         {
-                                             "title":  "OBA 系统介绍",
-                                             "path":  "iksm/07-OBA-Project/OBA_intro.md",
-                                             "html":  "output/007-OBA-Project/v1.0.0/slides.html",
-                                             "deckId":  "007",
-                                             "version":  "v1.0.0"
-                                         }
-                                     ],
-                       "files":  [
-                                     "iksm/07-OBA-Project/OBA_intro.md"
-                                 ]
-                   }
-               ],
-    "decks":  [
-                  {
-                      "id":  "001",
-                      "name":  "工作方法",
-                      "marpPath":  "marp/001-工作方法",
-                      "outputPath":  "output/001-工作方法",
-                      "versions":  [
-                                       {
-                                           "version":  "v1.0.0",
-                                           "marp":  "marp/001-工作方法/v1.0.0/slides.md",
-                                           "output":  "output/001-工作方法/v1.0.0/slides.html",
-                                           "iksmSource":  "iksm/01-工作方法/workmethod/工作方法论.md",
-                                           "slideCount":  22,
-                                           "marpAssets":  [
-                                                              "marp/001-工作方法/v1.0.0/assets/swot分析.png",
-                                                              "marp/001-工作方法/v1.0.0/assets/swot策略.png",
-                                                              "marp/001-工作方法/v1.0.0/assets/五看三定.png",
-                                                              "marp/001-工作方法/v1.0.0/assets/沟通模型.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/001-工作方法/v1.0.0/assets/swot分析.png",
-                                                                "output/001-工作方法/v1.0.0/assets/swot策略.png",
-                                                                "output/001-工作方法/v1.0.0/assets/五看三定.png",
-                                                                "output/001-工作方法/v1.0.0/assets/沟通模型.png"
-                                                            ]
-                                       }
-                                   ]
-                  },
-                  {
-                      "id":  "002",
-                      "name":  "PIS Project",
-                      "marpPath":  "marp/002-PIS-Project",
-                      "outputPath":  "output/002-PIS-Project",
-                      "versions":  [
-                                       {
-                                           "version":  "v1.0.0",
-                                           "marp":  "marp/002-PIS-Project/v1.0.0/slides.md",
-                                           "output":  "output/002-PIS-Project/v1.0.0/slides.html",
-                                           "iksmSource":  "iksm/02-PIS-Project/PIS_intro.md",
-                                           "slideCount":  23,
-                                           "marpAssets":  [
-                                                              "marp/002-PIS-Project/v1.0.0/assets/arch.png",
-                                                              "marp/002-PIS-Project/v1.0.0/assets/data-model.png",
-                                                              "marp/002-PIS-Project/v1.0.0/assets/gatt.png",
-                                                              "marp/002-PIS-Project/v1.0.0/assets/project-info.png",
-                                                              "marp/002-PIS-Project/v1.0.0/assets/wps.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/002-PIS-Project/v1.0.0/assets/arch.png",
-                                                                "output/002-PIS-Project/v1.0.0/assets/data-model.png",
-                                                                "output/002-PIS-Project/v1.0.0/assets/gatt.png",
-                                                                "output/002-PIS-Project/v1.0.0/assets/project-info.png",
-                                                                "output/002-PIS-Project/v1.0.0/assets/wps.png"
-                                                            ]
-                                       },
-                                       {
-                                           "version":  "v1.1.0",
-                                           "marp":  "marp/002-PIS-Project/v1.1.0/slides.md",
-                                           "output":  "output/002-PIS-Project/v1.1.0/slides.html",
-                                           "iksmSource":  "iksm/02-PIS-Project/PIS_intro.md",
-                                           "slideCount":  23,
-                                           "marpAssets":  [
-                                                              "marp/002-PIS-Project/v1.1.0/assets/arch.png",
-                                                              "marp/002-PIS-Project/v1.1.0/assets/data-model.png",
-                                                              "marp/002-PIS-Project/v1.1.0/assets/gatt.png",
-                                                              "marp/002-PIS-Project/v1.1.0/assets/project-info.png",
-                                                              "marp/002-PIS-Project/v1.1.0/assets/wps.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/002-PIS-Project/v1.1.0/assets/arch.png",
-                                                                "output/002-PIS-Project/v1.1.0/assets/data-model.png",
-                                                                "output/002-PIS-Project/v1.1.0/assets/gatt.png",
-                                                                "output/002-PIS-Project/v1.1.0/assets/project-info.png",
-                                                                "output/002-PIS-Project/v1.1.0/assets/wps.png"
-                                                            ]
-                                       },
-                                       {
-                                           "version":  "v1.3.0",
-                                           "marp":  "marp/002-PIS-Project/v1.3.0/slides.md",
-                                           "output":  "output/002-PIS-Project/v1.3.0/slides.html",
-                                           "iksmSource":  "iksm/02-PIS-Project/PIS_intro.md",
-                                           "slideCount":  28,
-                                           "marpAssets":  [
-                                                              "marp/002-PIS-Project/v1.3.0/assets/arch.png",
-                                                              "marp/002-PIS-Project/v1.3.0/assets/data-model.png",
-                                                              "marp/002-PIS-Project/v1.3.0/assets/gatt.png",
-                                                              "marp/002-PIS-Project/v1.3.0/assets/project-info.png",
-                                                              "marp/002-PIS-Project/v1.3.0/assets/wps.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/002-PIS-Project/v1.3.0/assets/arch.png",
-                                                                "output/002-PIS-Project/v1.3.0/assets/data-model.png",
-                                                                "output/002-PIS-Project/v1.3.0/assets/gatt.png",
-                                                                "output/002-PIS-Project/v1.3.0/assets/project-info.png",
-                                                                "output/002-PIS-Project/v1.3.0/assets/wps.png"
-                                                            ]
-                                       }
-                                   ]
-                  },
-                  {
-                      "id":  "003",
-                      "name":  "AOS Project",
-                      "marpPath":  "marp/003-AOS-Project",
-                      "outputPath":  "output/003-AOS-Project",
-                      "versions":  [
-                                       {
-                                           "version":  "v1.0.0",
-                                           "marp":  "marp/003-AOS-Project/v1.0.0/slides.md",
-                                           "output":  "output/003-AOS-Project/v1.0.0/slides.html",
-                                           "iksmSource":  "iksm/03-AOS-Project/AOS_intro.md",
-                                           "slideCount":  28,
-                                           "marpAssets":  [
-                                                              "marp/003-AOS-Project/v1.0.0/assets/layers.png",
-                                                              "marp/003-AOS-Project/v1.0.0/assets/modules.png",
-                                                              "marp/003-AOS-Project/v1.0.0/assets/run-sequence.png",
-                                                              "marp/003-AOS-Project/v1.0.0/assets/定义中心-模型.png",
-                                                              "marp/003-AOS-Project/v1.0.0/assets/定义中心-测试.png",
-                                                              "marp/003-AOS-Project/v1.0.0/assets/运行中心-运行.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/003-AOS-Project/v1.0.0/assets/layers.png",
-                                                                "output/003-AOS-Project/v1.0.0/assets/modules.png",
-                                                                "output/003-AOS-Project/v1.0.0/assets/run-sequence.png",
-                                                                "output/003-AOS-Project/v1.0.0/assets/定义中心-模型.png",
-                                                                "output/003-AOS-Project/v1.0.0/assets/定义中心-测试.png",
-                                                                "output/003-AOS-Project/v1.0.0/assets/运行中心-运行.png"
-                                                            ]
-                                       },
-                                       {
-                                           "version":  "v1.1.0",
-                                           "marp":  "marp/003-AOS-Project/v1.1.0/slides.md",
-                                           "output":  "output/003-AOS-Project/v1.1.0/slides.html",
-                                           "iksmSource":  "iksm/03-AOS-Project/AOS_intro.md",
-                                           "slideCount":  29,
-                                           "marpAssets":  [
-                                                              "marp/003-AOS-Project/v1.1.0/assets/layers.png",
-                                                              "marp/003-AOS-Project/v1.1.0/assets/modules.png",
-                                                              "marp/003-AOS-Project/v1.1.0/assets/run-sequence.png",
-                                                              "marp/003-AOS-Project/v1.1.0/assets/定义中心-测试.png",
-                                                              "marp/003-AOS-Project/v1.1.0/assets/运行中心-运行.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/003-AOS-Project/v1.1.0/assets/layers.png",
-                                                                "output/003-AOS-Project/v1.1.0/assets/modules.png",
-                                                                "output/003-AOS-Project/v1.1.0/assets/run-sequence.png",
-                                                                "output/003-AOS-Project/v1.1.0/assets/定义中心-测试.png",
-                                                                "output/003-AOS-Project/v1.1.0/assets/运行中心-运行.png"
-                                                            ]
-                                       }
-                                   ]
-                  },
-                  {
-                      "id":  "004",
-                      "name":  "DMP Project",
-                      "marpPath":  "marp/004-DMP-Project",
-                      "outputPath":  "output/004-DMP-Project",
-                      "versions":  [
-                                       {
-                                           "version":  "v1.0.0",
-                                           "marp":  "marp/004-DMP-Project/v1.0.0/slides.md",
-                                           "output":  "output/004-DMP-Project/v1.0.0/slides.html",
-                                           "iksmSource":  "iksm/04-DMP-Project/DMP_intro.md",
-                                           "slideCount":  27,
-                                           "marpAssets":  [
-                                                              "marp/004-DMP-Project/v1.0.0/assets/invoke_history.png",
-                                                              "marp/004-DMP-Project/v1.0.0/assets/model.png",
-                                                              "marp/004-DMP-Project/v1.0.0/assets/tool_center.png",
-                                                              "marp/004-DMP-Project/v1.0.0/assets/workspace.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/004-DMP-Project/v1.0.0/assets/invoke_history.png",
-                                                                "output/004-DMP-Project/v1.0.0/assets/model.png",
-                                                                "output/004-DMP-Project/v1.0.0/assets/tool_center.png",
-                                                                "output/004-DMP-Project/v1.0.0/assets/workspace.png"
-                                                            ]
-                                       },
-                                       {
-                                           "version":  "v1.1.0",
-                                           "marp":  "marp/004-DMP-Project/v1.1.0/slides.md",
-                                           "output":  "output/004-DMP-Project/v1.1.0/slides.html",
-                                           "iksmSource":  "iksm/04-DMP-Project/DMP_intro.md",
-                                           "slideCount":  31,
-                                           "marpAssets":  [
-                                                              "marp/004-DMP-Project/v1.1.0/assets/invoke_history.png",
-                                                              "marp/004-DMP-Project/v1.1.0/assets/model.png",
-                                                              "marp/004-DMP-Project/v1.1.0/assets/tool_center.png",
-                                                              "marp/004-DMP-Project/v1.1.0/assets/workspace.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/004-DMP-Project/v1.1.0/assets/invoke_history.png",
-                                                                "output/004-DMP-Project/v1.1.0/assets/model.png",
-                                                                "output/004-DMP-Project/v1.1.0/assets/tool_center.png",
-                                                                "output/004-DMP-Project/v1.1.0/assets/workspace.png"
-                                                            ]
-                                       }
-                                   ]
-                  },
-                  {
-                      "id":  "005",
-                      "name":  "OAP Project",
-                      "marpPath":  "marp/005-OAP-Project",
-                      "outputPath":  "output/005-OAP-Project",
-                      "versions":  [
-                                       {
-                                           "version":  "v1.0.0",
-                                           "marp":  "marp/005-OAP-Project/v1.0.0/slides.md",
-                                           "output":  "output/005-OAP-Project/v1.0.0/slides.html",
-                                           "iksmSource":  "iksm/05-OAP-Project/OAP_intro.md",
-                                           "slideCount":  21,
-                                           "marpAssets":  [
-                                                              "marp/005-OAP-Project/v1.0.0/assets/agent-relation.png",
-                                                              "marp/005-OAP-Project/v1.0.0/assets/architecture.png",
-                                                              "marp/005-OAP-Project/v1.0.0/assets/dataflow.png",
-                                                              "marp/005-OAP-Project/v1.0.0/assets/er-model.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/005-OAP-Project/v1.0.0/assets/agent-relation.png",
-                                                                "output/005-OAP-Project/v1.0.0/assets/architecture.png",
-                                                                "output/005-OAP-Project/v1.0.0/assets/dataflow.png",
-                                                                "output/005-OAP-Project/v1.0.0/assets/er-model.png"
-                                                            ]
-                                       },
-                                       {
-                                           "version":  "v1.1.0",
-                                           "marp":  "marp/005-OAP-Project/v1.1.0/slides.md",
-                                           "output":  "output/005-OAP-Project/v1.1.0/slides.html",
-                                           "iksmSource":  "iksm/05-OAP-Project/OAP_intro.md",
-                                           "slideCount":  44,
-                                           "marpAssets":  [
-                                                              "marp/005-OAP-Project/v1.1.0/assets/agent-relation.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/architecture.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/dataflow.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/er-model.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_agent.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_graph_agent.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_graph_sparql.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_reasoner.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_reasoner3.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_text.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_text_agent.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_app_vector_graph_reasoner.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_datamodel.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_homepage.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_core.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_index.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_metrics.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_rules.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_agent.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_graph.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_reasoner.png",
-                                                              "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_text.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/005-OAP-Project/v1.1.0/assets/agent-relation.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/architecture.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/dataflow.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/er-model.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_agent.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_graph_agent.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_graph_sparql.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_reasoner.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_reasoner3.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_text.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_text_agent.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_app_vector_graph_reasoner.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_datamodel.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_homepage.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_ontology_core.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_ontology_index.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_ontology_metrics.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_ontology_rules.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_transfer_agent.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_transfer_graph.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_transfer_reasoner.png",
-                                                                "output/005-OAP-Project/v1.1.0/assets/oap_transfer_text.png"
-                                                            ]
-                                       }
-                                   ]
-                  },
-                  {
-                      "id":  "006",
-                      "name":  "知识通",
-                      "marpPath":  "marp/006-math-Project",
-                      "outputPath":  "output/006-math-Project",
-                      "versions":  [
-                                       {
-                                           "version":  "v1.0.0",
-                                           "marp":  "marp/006-math-Project/v1.0.0/slides.md",
-                                           "output":  "output/006-math-Project/v1.0.0/slides.html",
-                                           "iksmSource":  "iksm/06-math-Project/math_intro.md",
-                                           "slideCount":  39,
-                                           "marpAssets":  [
-                                                              "marp/006-math-Project/v1.0.0/assets/ai_assistant2.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/ai_study.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/architecture.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/book_details.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/books.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/directory.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/er-model.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/files-index.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/ingest.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/learn-sequence.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/local-flow.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/modules.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/page-routes.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/stack.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/study_mindmap.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/study_treeview.png",
-                                                              "marp/006-math-Project/v1.0.0/assets/two-levels.png"
-                                                          ],
-                                           "outputAssets":  [
-                                                                "output/006-math-Project/v1.0.0/assets/ai_assistant2.png",
-                                                                "output/006-math-Project/v1.0.0/assets/ai_study.png",
-                                                                "output/006-math-Project/v1.0.0/assets/architecture.png",
-                                                                "output/006-math-Project/v1.0.0/assets/book_details.png",
-                                                                "output/006-math-Project/v1.0.0/assets/books.png",
-                                                                "output/006-math-Project/v1.0.0/assets/directory.png",
-                                                                "output/006-math-Project/v1.0.0/assets/er-model.png",
-                                                                "output/006-math-Project/v1.0.0/assets/files-index.png",
-                                                                "output/006-math-Project/v1.0.0/assets/ingest.png",
-                                                                "output/006-math-Project/v1.0.0/assets/learn-sequence.png",
-                                                                "output/006-math-Project/v1.0.0/assets/local-flow.png",
-                                                                "output/006-math-Project/v1.0.0/assets/modules.png",
-                                                                "output/006-math-Project/v1.0.0/assets/page-routes.png",
-                                                                "output/006-math-Project/v1.0.0/assets/stack.png",
-                                                                "output/006-math-Project/v1.0.0/assets/study_mindmap.png",
-                                                                "output/006-math-Project/v1.0.0/assets/study_treeview.png",
-                                                                "output/006-math-Project/v1.0.0/assets/two-levels.png"
-                                                            ]
-                                       }
-                                   ]
-                  },
-                  {
-                      "id":  "007",
-                      "name":  "OBA Project",
-                      "marpPath":  "marp/007-OBA-Project",
-                      "outputPath":  "output/007-OBA-Project",
-                      "versions":  [
-                                       {
-                                           "version":  "v1.0.0",
-                                           "marp":  "marp/007-OBA-Project/v1.0.0/slides.md",
-                                           "output":  "output/007-OBA-Project/v1.0.0/slides.html",
-                                           "iksmSource":  "iksm/07-OBA-Project/OBA_intro.md",
-                                           "slideCount":  24,
-                                           "marpAssets":  [
-
-                                                          ],
-                                           "outputAssets":  [
-
-                                                            ]
-                                       }
-                                   ]
-                  }
-              ]
+  "repo": "zhenggsh/IksmHub",
+  "branch": "master",
+  "htmlPreviewPrefix": "https://htmlpreview.github.io/?",
+  "note": "清单按 master 真实目录。2026-12-16：同步各仓 intro；PIS 默认 v1.3.0；OAP 默认 v1.1.0（含运维与新截图）；新增 07 OBA v1.0.0。规范见 docs/marp-slide-norms.md。 2026-12-16: DMP intro@bd09b7f → marp/output 004 v1.1.0 (3.5 知识库).",
+  "themes": [
+    {
+      "id": "01",
+      "name": "工作方法",
+      "path": "iksm/01-工作方法",
+      "documents": [
+        {
+          "title": "工作方法论",
+          "path": "iksm/01-工作方法/workmethod/工作方法论.md",
+          "html": "output/001-工作方法/v1.0.0/slides.html",
+          "deckId": "001",
+          "version": "v1.0.0"
+        }
+      ],
+      "files": [
+        "iksm/01-工作方法/workmethod/工作方法论.md",
+        "iksm/01-工作方法/workmethod/wiz_imgloc.json",
+        "iksm/01-工作方法/workmethod/wiz_style.json",
+        "iksm/01-工作方法/workmethod/wiz_tree.json",
+        "iksm/01-工作方法/workmethod/wiz_tree2.json",
+        "iksm/01-工作方法/workmethod/wiz_tree_pretty.json",
+        "iksm/01-工作方法/workmethod/工作方法论_files/099958b9-ec21-4ca3-8618-8105a3ca2528.png",
+        "iksm/01-工作方法/workmethod/工作方法论_files/c3b7c746-e1fa-4bf7-a976-6874c10c67eb.png",
+        "iksm/01-工作方法/workmethod/工作方法论_files/dade8374-db2a-4d25-bf0a-555756408a29.png",
+        "iksm/01-工作方法/workmethod/工作方法论_files/eff1ff1f-f0cb-499c-9928-828113035003.png"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "PIS Project",
+      "path": "iksm/02-PIS-Project",
+      "documents": [
+        {
+          "title": "Project InSight（PIS）",
+          "path": "iksm/02-PIS-Project/PIS_intro.md",
+          "html": "output/002-PIS-Project/v1.3.0/slides.html",
+          "deckId": "002",
+          "version": "v1.3.0",
+          "exports": [
+            {
+              "version": "v1.0.0",
+              "html": "output/002-PIS-Project/v1.0.0/slides.html"
+            },
+            {
+              "version": "v1.1.0",
+              "html": "output/002-PIS-Project/v1.1.0/slides.html"
+            },
+            {
+              "version": "v1.2.0",
+              "html": "output/002-PIS-Project/v1.2.0/slides.html"
+            },
+            {
+              "version": "v1.3.0",
+              "html": "output/002-PIS-Project/v1.3.0/slides.html"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "iksm/02-PIS-Project/PIS_intro.md",
+        "iksm/02-PIS-Project/files/gatt.png",
+        "iksm/02-PIS-Project/files/project-info.png",
+        "iksm/02-PIS-Project/files/wps.png"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "AOS Project",
+      "path": "iksm/03-AOS-Project",
+      "documents": [
+        {
+          "title": "AOS（Agent Operation System）系统介绍",
+          "path": "iksm/03-AOS-Project/AOS_intro.md",
+          "html": "output/003-AOS-Project/v1.2.0/slides.html",
+          "deckId": "003",
+          "version": "v1.2.0",
+          "exports": [
+            {
+              "version": "v1.0.0",
+              "html": "output/003-AOS-Project/v1.0.0/slides.html"
+            },
+            {
+              "version": "v1.1.0",
+              "html": "output/003-AOS-Project/v1.1.0/slides.html"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "iksm/03-AOS-Project/AOS_intro.md",
+        "iksm/03-AOS-Project/files/定义中心-模型.png",
+        "iksm/03-AOS-Project/files/定义中心-测试.png",
+        "iksm/03-AOS-Project/files/运行中心-运行.png"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "DMP Project",
+      "path": "iksm/04-DMP-Project",
+      "documents": [
+        {
+          "title": "DMP · Dive Model Platform 系统介绍",
+          "path": "iksm/04-DMP-Project/DMP_intro.md",
+          "html": "output/004-DMP-Project/v1.1.0/slides.html",
+          "deckId": "004",
+          "version": "v1.1.0",
+          "exports": [
+            {
+              "version": "v1.0.0",
+              "html": "output/004-DMP-Project/v1.0.0/slides.html"
+            },
+            {
+              "version": "v1.0.1",
+              "html": "output/004-DMP-Project/v1.0.1/slides.html"
+            },
+            {
+              "version": "v1.1.0",
+              "html": "output/004-DMP-Project/v1.1.0/slides.html"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "iksm/04-DMP-Project/DMP_intro.md",
+        "iksm/04-DMP-Project/files/invoke_history.png",
+        "iksm/04-DMP-Project/files/model.png",
+        "iksm/04-DMP-Project/files/tool_center.png",
+        "iksm/04-DMP-Project/files/workspace.png"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "OAP Project",
+      "path": "iksm/05-OAP-Project",
+      "documents": [
+        {
+          "title": "OAP（Ontology AI Platform）系统介绍",
+          "path": "iksm/05-OAP-Project/OAP_intro.md",
+          "html": "output/005-OAP-Project/v1.1.0/slides.html",
+          "deckId": "005",
+          "version": "v1.1.0",
+          "exports": [
+            {
+              "version": "v1.0.0",
+              "html": "output/005-OAP-Project/v1.0.0/slides.html"
+            },
+            {
+              "version": "v1.1.0",
+              "html": "output/005-OAP-Project/v1.1.0/slides.html"
+            }
+          ]
+        }
+      ],
+      "files": [
+        "iksm/05-OAP-Project/OAP_intro.md",
+        "iksm/05-OAP-Project/files/oap_app_agent.png",
+        "iksm/05-OAP-Project/files/oap_app_graph_agent.png",
+        "iksm/05-OAP-Project/files/oap_app_graph_sparql.png",
+        "iksm/05-OAP-Project/files/oap_app_reasoner.png",
+        "iksm/05-OAP-Project/files/oap_app_reasoner3.png",
+        "iksm/05-OAP-Project/files/oap_app_text.png",
+        "iksm/05-OAP-Project/files/oap_app_text_agent.png",
+        "iksm/05-OAP-Project/files/oap_app_vector_graph_reasoner.png",
+        "iksm/05-OAP-Project/files/oap_datamodel.png",
+        "iksm/05-OAP-Project/files/oap_homepage.png",
+        "iksm/05-OAP-Project/files/oap_ontology_core.png",
+        "iksm/05-OAP-Project/files/oap_ontology_index.png",
+        "iksm/05-OAP-Project/files/oap_ontology_metrics.png",
+        "iksm/05-OAP-Project/files/oap_ontology_rules.png",
+        "iksm/05-OAP-Project/files/oap_transfer_agent.png",
+        "iksm/05-OAP-Project/files/oap_transfer_graph.png",
+        "iksm/05-OAP-Project/files/oap_transfer_reasoner.png",
+        "iksm/05-OAP-Project/files/oap_transfer_text.png"
+      ]
+    },
+    {
+      "id": "06",
+      "name": "知识通",
+      "path": "iksm/06-math-Project",
+      "documents": [
+        {
+          "title": "知识通系统介绍",
+          "path": "iksm/06-math-Project/math_intro.md",
+          "html": "output/006-math-Project/v1.0.0/slides.html",
+          "deckId": "006",
+          "version": "v1.0.0"
+        }
+      ],
+      "files": [
+        "iksm/06-math-Project/math_intro.md",
+        "iksm/06-math-Project/files/ai_assistant.png",
+        "iksm/06-math-Project/files/ai_assistant2.png",
+        "iksm/06-math-Project/files/ai_study.png",
+        "iksm/06-math-Project/files/book_details.png",
+        "iksm/06-math-Project/files/books.png",
+        "iksm/06-math-Project/files/study_mindmap.png",
+        "iksm/06-math-Project/files/study_treeview.png"
+      ]
+    },
+    {
+      "id": "07",
+      "name": "OBA Project",
+      "path": "iksm/07-OBA-Project",
+      "documents": [
+        {
+          "title": "OBA 系统介绍",
+          "path": "iksm/07-OBA-Project/OBA_intro.md",
+          "html": "output/007-OBA-Project/v1.0.0/slides.html",
+          "deckId": "007",
+          "version": "v1.0.0"
+        }
+      ],
+      "files": [
+        "iksm/07-OBA-Project/OBA_intro.md"
+      ]
+    }
+  ],
+  "decks": [
+    {
+      "id": "001",
+      "name": "工作方法",
+      "marpPath": "marp/001-工作方法",
+      "outputPath": "output/001-工作方法",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "marp": "marp/001-工作方法/v1.0.0/slides.md",
+          "output": "output/001-工作方法/v1.0.0/slides.html",
+          "iksmSource": "iksm/01-工作方法/workmethod/工作方法论.md",
+          "slideCount": 22,
+          "marpAssets": [
+            "marp/001-工作方法/v1.0.0/assets/swot分析.png",
+            "marp/001-工作方法/v1.0.0/assets/swot策略.png",
+            "marp/001-工作方法/v1.0.0/assets/五看三定.png",
+            "marp/001-工作方法/v1.0.0/assets/沟通模型.png"
+          ],
+          "outputAssets": [
+            "output/001-工作方法/v1.0.0/assets/swot分析.png",
+            "output/001-工作方法/v1.0.0/assets/swot策略.png",
+            "output/001-工作方法/v1.0.0/assets/五看三定.png",
+            "output/001-工作方法/v1.0.0/assets/沟通模型.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "002",
+      "name": "PIS Project",
+      "marpPath": "marp/002-PIS-Project",
+      "outputPath": "output/002-PIS-Project",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "marp": "marp/002-PIS-Project/v1.0.0/slides.md",
+          "output": "output/002-PIS-Project/v1.0.0/slides.html",
+          "iksmSource": "iksm/02-PIS-Project/PIS_intro.md",
+          "slideCount": 23,
+          "marpAssets": [
+            "marp/002-PIS-Project/v1.0.0/assets/arch.png",
+            "marp/002-PIS-Project/v1.0.0/assets/data-model.png",
+            "marp/002-PIS-Project/v1.0.0/assets/gatt.png",
+            "marp/002-PIS-Project/v1.0.0/assets/project-info.png",
+            "marp/002-PIS-Project/v1.0.0/assets/wps.png"
+          ],
+          "outputAssets": [
+            "output/002-PIS-Project/v1.0.0/assets/arch.png",
+            "output/002-PIS-Project/v1.0.0/assets/data-model.png",
+            "output/002-PIS-Project/v1.0.0/assets/gatt.png",
+            "output/002-PIS-Project/v1.0.0/assets/project-info.png",
+            "output/002-PIS-Project/v1.0.0/assets/wps.png"
+          ]
+        },
+        {
+          "version": "v1.1.0",
+          "marp": "marp/002-PIS-Project/v1.1.0/slides.md",
+          "output": "output/002-PIS-Project/v1.1.0/slides.html",
+          "iksmSource": "iksm/02-PIS-Project/PIS_intro.md",
+          "slideCount": 23,
+          "marpAssets": [
+            "marp/002-PIS-Project/v1.1.0/assets/arch.png",
+            "marp/002-PIS-Project/v1.1.0/assets/data-model.png",
+            "marp/002-PIS-Project/v1.1.0/assets/gatt.png",
+            "marp/002-PIS-Project/v1.1.0/assets/project-info.png",
+            "marp/002-PIS-Project/v1.1.0/assets/wps.png"
+          ],
+          "outputAssets": [
+            "output/002-PIS-Project/v1.1.0/assets/arch.png",
+            "output/002-PIS-Project/v1.1.0/assets/data-model.png",
+            "output/002-PIS-Project/v1.1.0/assets/gatt.png",
+            "output/002-PIS-Project/v1.1.0/assets/project-info.png",
+            "output/002-PIS-Project/v1.1.0/assets/wps.png"
+          ]
+        },
+        {
+          "version": "v1.3.0",
+          "marp": "marp/002-PIS-Project/v1.3.0/slides.md",
+          "output": "output/002-PIS-Project/v1.3.0/slides.html",
+          "iksmSource": "iksm/02-PIS-Project/PIS_intro.md",
+          "slideCount": 28,
+          "marpAssets": [
+            "marp/002-PIS-Project/v1.3.0/assets/arch.png",
+            "marp/002-PIS-Project/v1.3.0/assets/data-model.png",
+            "marp/002-PIS-Project/v1.3.0/assets/gatt.png",
+            "marp/002-PIS-Project/v1.3.0/assets/project-info.png",
+            "marp/002-PIS-Project/v1.3.0/assets/wps.png"
+          ],
+          "outputAssets": [
+            "output/002-PIS-Project/v1.3.0/assets/arch.png",
+            "output/002-PIS-Project/v1.3.0/assets/data-model.png",
+            "output/002-PIS-Project/v1.3.0/assets/gatt.png",
+            "output/002-PIS-Project/v1.3.0/assets/project-info.png",
+            "output/002-PIS-Project/v1.3.0/assets/wps.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "003",
+      "name": "AOS Project",
+      "marpPath": "marp/003-AOS-Project",
+      "outputPath": "output/003-AOS-Project",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "marp": "marp/003-AOS-Project/v1.0.0/slides.md",
+          "output": "output/003-AOS-Project/v1.0.0/slides.html",
+          "iksmSource": "iksm/03-AOS-Project/AOS_intro.md",
+          "slideCount": 28,
+          "marpAssets": [
+            "marp/003-AOS-Project/v1.0.0/assets/layers.png",
+            "marp/003-AOS-Project/v1.0.0/assets/modules.png",
+            "marp/003-AOS-Project/v1.0.0/assets/run-sequence.png",
+            "marp/003-AOS-Project/v1.0.0/assets/定义中心-模型.png",
+            "marp/003-AOS-Project/v1.0.0/assets/定义中心-测试.png",
+            "marp/003-AOS-Project/v1.0.0/assets/运行中心-运行.png"
+          ],
+          "outputAssets": [
+            "output/003-AOS-Project/v1.0.0/assets/layers.png",
+            "output/003-AOS-Project/v1.0.0/assets/modules.png",
+            "output/003-AOS-Project/v1.0.0/assets/run-sequence.png",
+            "output/003-AOS-Project/v1.0.0/assets/定义中心-模型.png",
+            "output/003-AOS-Project/v1.0.0/assets/定义中心-测试.png",
+            "output/003-AOS-Project/v1.0.0/assets/运行中心-运行.png"
+          ]
+        },
+        {
+          "version": "v1.1.0",
+          "marp": "marp/003-AOS-Project/v1.1.0/slides.md",
+          "output": "output/003-AOS-Project/v1.1.0/slides.html",
+          "iksmSource": "iksm/03-AOS-Project/AOS_intro.md",
+          "slideCount": 29,
+          "marpAssets": [
+            "marp/003-AOS-Project/v1.1.0/assets/layers.png",
+            "marp/003-AOS-Project/v1.1.0/assets/modules.png",
+            "marp/003-AOS-Project/v1.1.0/assets/run-sequence.png",
+            "marp/003-AOS-Project/v1.1.0/assets/定义中心-测试.png",
+            "marp/003-AOS-Project/v1.1.0/assets/运行中心-运行.png"
+          ],
+          "outputAssets": [
+            "output/003-AOS-Project/v1.1.0/assets/layers.png",
+            "output/003-AOS-Project/v1.1.0/assets/modules.png",
+            "output/003-AOS-Project/v1.1.0/assets/run-sequence.png",
+            "output/003-AOS-Project/v1.1.0/assets/定义中心-测试.png",
+            "output/003-AOS-Project/v1.1.0/assets/运行中心-运行.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "004",
+      "name": "DMP Project",
+      "marpPath": "marp/004-DMP-Project",
+      "outputPath": "output/004-DMP-Project",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "marp": "marp/004-DMP-Project/v1.0.0/slides.md",
+          "output": "output/004-DMP-Project/v1.0.0/slides.html",
+          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
+          "slideCount": 27,
+          "marpAssets": [
+            "marp/004-DMP-Project/v1.0.0/assets/invoke_history.png",
+            "marp/004-DMP-Project/v1.0.0/assets/model.png",
+            "marp/004-DMP-Project/v1.0.0/assets/tool_center.png",
+            "marp/004-DMP-Project/v1.0.0/assets/workspace.png"
+          ],
+          "outputAssets": [
+            "output/004-DMP-Project/v1.0.0/assets/invoke_history.png",
+            "output/004-DMP-Project/v1.0.0/assets/model.png",
+            "output/004-DMP-Project/v1.0.0/assets/tool_center.png",
+            "output/004-DMP-Project/v1.0.0/assets/workspace.png"
+          ]
+        },
+        {
+          "version": "v1.1.0",
+          "marp": "marp/004-DMP-Project/v1.1.0/slides.md",
+          "output": "output/004-DMP-Project/v1.1.0/slides.html",
+          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
+          "slideCount": 31,
+          "marpAssets": [
+            "marp/004-DMP-Project/v1.1.0/assets/invoke_history.png",
+            "marp/004-DMP-Project/v1.1.0/assets/model.png",
+            "marp/004-DMP-Project/v1.1.0/assets/tool_center.png",
+            "marp/004-DMP-Project/v1.1.0/assets/workspace.png"
+          ],
+          "outputAssets": [
+            "output/004-DMP-Project/v1.1.0/assets/invoke_history.png",
+            "output/004-DMP-Project/v1.1.0/assets/model.png",
+            "output/004-DMP-Project/v1.1.0/assets/tool_center.png",
+            "output/004-DMP-Project/v1.1.0/assets/workspace.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "005",
+      "name": "OAP Project",
+      "marpPath": "marp/005-OAP-Project",
+      "outputPath": "output/005-OAP-Project",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "marp": "marp/005-OAP-Project/v1.0.0/slides.md",
+          "output": "output/005-OAP-Project/v1.0.0/slides.html",
+          "iksmSource": "iksm/05-OAP-Project/OAP_intro.md",
+          "slideCount": 21,
+          "marpAssets": [
+            "marp/005-OAP-Project/v1.0.0/assets/agent-relation.png",
+            "marp/005-OAP-Project/v1.0.0/assets/architecture.png",
+            "marp/005-OAP-Project/v1.0.0/assets/dataflow.png",
+            "marp/005-OAP-Project/v1.0.0/assets/er-model.png"
+          ],
+          "outputAssets": [
+            "output/005-OAP-Project/v1.0.0/assets/agent-relation.png",
+            "output/005-OAP-Project/v1.0.0/assets/architecture.png",
+            "output/005-OAP-Project/v1.0.0/assets/dataflow.png",
+            "output/005-OAP-Project/v1.0.0/assets/er-model.png"
+          ]
+        },
+        {
+          "version": "v1.1.0",
+          "marp": "marp/005-OAP-Project/v1.1.0/slides.md",
+          "output": "output/005-OAP-Project/v1.1.0/slides.html",
+          "iksmSource": "iksm/05-OAP-Project/OAP_intro.md",
+          "slideCount": 44,
+          "marpAssets": [
+            "marp/005-OAP-Project/v1.1.0/assets/agent-relation.png",
+            "marp/005-OAP-Project/v1.1.0/assets/architecture.png",
+            "marp/005-OAP-Project/v1.1.0/assets/dataflow.png",
+            "marp/005-OAP-Project/v1.1.0/assets/er-model.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_agent.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_graph_agent.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_graph_sparql.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_reasoner.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_reasoner3.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_text.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_text_agent.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_app_vector_graph_reasoner.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_datamodel.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_homepage.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_core.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_index.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_metrics.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_ontology_rules.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_agent.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_graph.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_reasoner.png",
+            "marp/005-OAP-Project/v1.1.0/assets/oap_transfer_text.png"
+          ],
+          "outputAssets": [
+            "output/005-OAP-Project/v1.1.0/assets/agent-relation.png",
+            "output/005-OAP-Project/v1.1.0/assets/architecture.png",
+            "output/005-OAP-Project/v1.1.0/assets/dataflow.png",
+            "output/005-OAP-Project/v1.1.0/assets/er-model.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_agent.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_graph_agent.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_graph_sparql.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_reasoner.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_reasoner3.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_text.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_text_agent.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_app_vector_graph_reasoner.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_datamodel.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_homepage.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_ontology_core.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_ontology_index.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_ontology_metrics.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_ontology_rules.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_transfer_agent.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_transfer_graph.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_transfer_reasoner.png",
+            "output/005-OAP-Project/v1.1.0/assets/oap_transfer_text.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "006",
+      "name": "知识通",
+      "marpPath": "marp/006-math-Project",
+      "outputPath": "output/006-math-Project",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "marp": "marp/006-math-Project/v1.0.0/slides.md",
+          "output": "output/006-math-Project/v1.0.0/slides.html",
+          "iksmSource": "iksm/06-math-Project/math_intro.md",
+          "slideCount": 39,
+          "marpAssets": [
+            "marp/006-math-Project/v1.0.0/assets/ai_assistant2.png",
+            "marp/006-math-Project/v1.0.0/assets/ai_study.png",
+            "marp/006-math-Project/v1.0.0/assets/architecture.png",
+            "marp/006-math-Project/v1.0.0/assets/book_details.png",
+            "marp/006-math-Project/v1.0.0/assets/books.png",
+            "marp/006-math-Project/v1.0.0/assets/directory.png",
+            "marp/006-math-Project/v1.0.0/assets/er-model.png",
+            "marp/006-math-Project/v1.0.0/assets/files-index.png",
+            "marp/006-math-Project/v1.0.0/assets/ingest.png",
+            "marp/006-math-Project/v1.0.0/assets/learn-sequence.png",
+            "marp/006-math-Project/v1.0.0/assets/local-flow.png",
+            "marp/006-math-Project/v1.0.0/assets/modules.png",
+            "marp/006-math-Project/v1.0.0/assets/page-routes.png",
+            "marp/006-math-Project/v1.0.0/assets/stack.png",
+            "marp/006-math-Project/v1.0.0/assets/study_mindmap.png",
+            "marp/006-math-Project/v1.0.0/assets/study_treeview.png",
+            "marp/006-math-Project/v1.0.0/assets/two-levels.png"
+          ],
+          "outputAssets": [
+            "output/006-math-Project/v1.0.0/assets/ai_assistant2.png",
+            "output/006-math-Project/v1.0.0/assets/ai_study.png",
+            "output/006-math-Project/v1.0.0/assets/architecture.png",
+            "output/006-math-Project/v1.0.0/assets/book_details.png",
+            "output/006-math-Project/v1.0.0/assets/books.png",
+            "output/006-math-Project/v1.0.0/assets/directory.png",
+            "output/006-math-Project/v1.0.0/assets/er-model.png",
+            "output/006-math-Project/v1.0.0/assets/files-index.png",
+            "output/006-math-Project/v1.0.0/assets/ingest.png",
+            "output/006-math-Project/v1.0.0/assets/learn-sequence.png",
+            "output/006-math-Project/v1.0.0/assets/local-flow.png",
+            "output/006-math-Project/v1.0.0/assets/modules.png",
+            "output/006-math-Project/v1.0.0/assets/page-routes.png",
+            "output/006-math-Project/v1.0.0/assets/stack.png",
+            "output/006-math-Project/v1.0.0/assets/study_mindmap.png",
+            "output/006-math-Project/v1.0.0/assets/study_treeview.png",
+            "output/006-math-Project/v1.0.0/assets/two-levels.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "007",
+      "name": "OBA Project",
+      "marpPath": "marp/007-OBA-Project",
+      "outputPath": "output/007-OBA-Project",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "marp": "marp/007-OBA-Project/v1.0.0/slides.md",
+          "output": "output/007-OBA-Project/v1.0.0/slides.html",
+          "iksmSource": "iksm/07-OBA-Project/OBA_intro.md",
+          "slideCount": 24,
+          "marpAssets": [],
+          "outputAssets": []
+        }
+      ]
+    }
+  ]
 }
