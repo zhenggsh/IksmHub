@@ -1,5 +1,7 @@
 # DMP · Dive Model Platform 系统介绍
 
+> 来源：zhenggsh/DMP mydoc/DMP_intro.md（commit 2a91221ef066aa8e7d9c06b00140222d52ebb799，2026-12-17）
+
 DMP 是一个**本机运行、单用户**的大模型调用探索与测试平台，打开大模型的调用过程，把每一次调用的原始请求、响应、耗时、Token 用量与校验结论逐次分析。
 
 - 访问地址：`http://127.0.0.1:8765`（仅本机）
@@ -24,9 +26,6 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
 - 用**运行（Run）**做不可变快照，一次运行对应一份 spec，事后改实验不影响历史；
 - 用**调用（Call）**作为最小观测单元，模型、工具、嵌入、文件、记忆都走同一套记账；
 - 用 **Workspace 单向导出**，让前台实验可以脱离网页独立运行，再按需回导主库。
-
-明确非目标（勿当作缺陷）：原生 Anthropic / Gemini 协议、Responses API、Token 流式展示、语音输入、自动语义评分、MCP/CLI 工具类型、用户认证与生产部署。
-
 ---
 
 ## 2. 设计理念
@@ -45,14 +44,6 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
 使用可编程的模式实现大模型的调用方式，随时修改，随时实验
 
 
-### 2.4 数据库为权威源，文件为快照
-
-| 层 | 角色 |
-| --- | --- |
-| `data/dmp.sqlite3` | 唯一权威：项目、实验、模型、运行、调用、工具版本、报告索引 |
-| `projects/<项目ID>/` | 实验 JSON 快照，不支持从文件反向导入 |
-| `workspaces/<实验ID>/` | 保存实验时**单向导出**；目录内手工改动不回读；带生成头注的文件下次保存会覆盖 |
-
 ---
 
 ## 3. 主要模块
@@ -65,28 +56,26 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
 
 ![实验工作台](files/workspace.png)
 
-对应：`static/app.js`、`dmp/app.py` 实验路由、`dmp/templates.py`。
-
 ### 3.2 调用历史
 
-按实验或全局浏览 `runs` / `calls`，查看原始报文、评价（自动 verdict + 人工 pass/fail）、载入历史输入再跑（生成新运行，不改旧快照）。
+按实验或全局浏览，查看原始报文、评价（自动 verdict + 人工 pass/fail）、载入历史输入再跑（生成新运行，不改旧快照）。
 ![调用历史](files/invoke_history.png)
 
 ### 3.3 模型配置
 
-登记 OpenAI 兼容服务（名称、Model ID、Base URL、API Key）。内置 `demo` 不可改。运行时把不含 key 的 `model_snapshot` 写入 run spec，实际请求再从 `models` 表取 key。
+登记 OpenAI 兼容服务（名称、Model ID、Base URL、API Key）。内置 `demo` 不可改。
 
 ![模型配置](files/model.png)
 ### 3.4 工具中心
 
-版本化工具实例：`sqlite` / `graph` / `vector` / `rest` / `file` / `skill` / `knowledge`。支持启用停用、默认参数、手动试跑、调用历史。知识库检索工具不在这里新建，由知识库页注册。MCP/CLI 类型创建返回 422（契约预留、未实现）。
+支持外部工具的引入，启用停用、默认参数、手动试跑、调用历史。
 
 ![工具中心](files/tool_center.png)
-对应：`dmp/tool_catalog.py`、`dmp/tool_adapters.py`、`static/tools.js`。
 
-### 3.5 知识库
+### 3.5 知识中心
 
 把资料切成小块，先试检索，再注册成工具，给实验调用。入口在左侧「知识库」。
+![知识中心](files/rag_enbedding.png)
 
 1. **上传并切片。** 可上传 txt、md、csv、json、jsonl。选定切法后点「建立索引」；没建索引的文件不参与检索。
    - **按行**：一行一块，适合 jsonl。
@@ -94,12 +83,8 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
    - **按关键词**：按关键字或正则切开。
    - **按固定长度**：按字数切开，可设少量重叠。
 2. **检索测试。** 索引完成后，填写查询和 topK，选择关键词、向量或混合模式。填「条目或关键字」可以按条号直接找。
-3. **重排（可选）。** 在检索页填写外部重排服务的地址、模型名和密钥，检索时勾选「重排」。程序先取出一批候选，再按相关度排序并留下 topK。服务需提供 Cohere 格式的 `/rerank`。DMP 不自带重排模型。
+3. **重排（可选）。** 在检索页填写外部重排服务的地址、模型名和密钥，检索时勾选「重排」。DMP 不自带重排模型。
 4. **注册到工具中心。** 每个知识库只注册一次，之后按钮显示「已注册」。实验里勾选该工具即可检索。重新建立索引后，已注册的工具自动改用新索引。
-
-索引存在本机 `data/knowledge.sqlite3`，原文在 `data/knowledge-files/`。默认嵌入是演示用的字符哈希，不是语义理解。不需要安装 Qdrant 或 PGVector。
-
-对应：`dmp/knowledge.py`、`static/knowledge.js`。
 
 ### 3.6 技能中心
 
@@ -107,10 +92,8 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
 
 ### 3.7 文档中心与实验报告
 
-- 文档：只读 `dmp-doc/` 下 Markdown，禁止路径穿越，渲染禁用原始 HTML。
-- 报告：根据**已结束运行**的存档生成 Markdown，不另调大模型；索引表 `experiment_reports`，文件在 `dmp-doc/reports/<run_id>/`。
-
-对应：`dmp/documents.py`、`dmp/reports.py`、`static/documents.js`、`static/reports.js`。
+- 文档：进行系统设计和能力的自解释文档
+- 报告：对关键实验进行总结，自动生成实验报告。
 
 ### 3.8 执行引擎与 Worker
 
@@ -127,8 +110,7 @@ DMP 因此选择做一个**可观测的本地实验室**，而不是又一个通
 ### 3.10 存储与本机防护
 
 - `dmp/store.py`：路径常量、SQLite WAL、建表、实验/项目落盘。
-- `dmp/app.py` 中间件 `local_guard`：仅 `127.0.0.1` / `localhost`；跨站 Origin 拒绝；非 GET 必须带启动时随机生成的 `X-DMP-Token`。
-
+- `dmp/app.py`  ：中间件 `local_guard`
 ---
 
 ## 4. 系统架构
@@ -289,38 +271,6 @@ workspaces/<实验ID>/
 | tool_run_inputs | 工具试跑明文 arguments，主键 run_id |
 | experiment_reports | 报告修订索引：run_id+revision、路径、content_sha256、source_digest |
 
-#### 实验 spec（JSON，存于 experiments.spec / runs.spec）
-
-`default_spec()` 的典型字段：
-
-```json
-{
-  "mode": "single",
-  "model_id": "demo",
-  "system": "……",
-  "prompt": "……",
-  "objective": "实验目的（可选，报告用）",
-  "soul": "Workspace SOUL.md 人格",
-  "temperature": 0.7,
-  "max_tokens": 4096,
-  "timeout": 60,
-  "tool_ids": [],
-  "validator": { "type": "contains", "expected": "Transformer" },
-  "code": "async def main(ctx):\n    ...",
-  "export_secrets": true
-}
-```
-
-运行时还会附加 `model_snapshot`、`tool_snapshots`；Workspace 路径再附 `workspace`（目录、模型、工具、secrets）。`mode` 对应八种模板：`single` / `sequence` / `parallel` / `tools` / `branch` / `loop` / `plan` / `rag`。
-
-校验 `validator.type`：`none` | `contains` | `exact` | `json`。未评价不进入通过率分母；人工评价优先于规则结论。
-
-#### 演示库 `data/sandbox.sqlite3`
-
-- `products`：示例商品（SQL 工具）
-- `nodes` / `edges`：本地图
-- `documents`：本地向量演示文档
-
 #### 文件系统中的结构化数据
 
 | 路径 | 内容 |
@@ -375,4 +325,5 @@ python workspaces\<实验ID>\ws.py run
 
 
 ## 7. 下一步工作
-1. 探索RAG的切分配置（固定大小，按行切分）及其效果
+1. 探索RAG的切分配置（固定大小，按行切分）及其效果- 已完成；
+2. 批量实验运行，大模型研判结果的设计；
