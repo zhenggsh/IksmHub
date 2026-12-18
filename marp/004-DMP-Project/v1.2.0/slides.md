@@ -201,25 +201,25 @@ pre.spec {
 <div class="orb orb3"></div>
 <div class="num">04</div>
 <div class="brand"><span class="dot"></span>IKSM · 知识转化</div>
-<div class="ver">v1.2.0</div>
+<div class="ver">界面 v0.1</div>
 
 <h1>DMP</h1>
 <div class="en">DIVE&nbsp;&nbsp;MODEL&nbsp;&nbsp;PLATFORM</div>
 <div class="line"></div>
 <div class="sub">本机运行、单用户的大模型调用实验室</div>
-<div class="meta"><span>iksm / 04-DMP-Project</span><span>依据 zhenggsh/DMP · mydoc/DMP_intro.md</span><span>Marp → HTML Slide</span></div>
+<div class="meta"><span>本机 · 单用户</span><span>个人本地原型</span><span>127.0.0.1:8765</span></div>
 
 ---
 
 <div class="title"><span class="no">00</span>这是什么</div>
-<div class="gist">DMP 在<em>本机</em>、给<em class="g">单用户</em>用。打开大模型的调用过程，把每一次调用的原始请求、响应、耗时、Token 用量与校验结论逐次分析。</div>
+<div class="gist">DMP 在<em>本机</em>、给<em class="g">单用户</em>用。打开每一次调用的原始请求、响应、耗时、Token 用量与校验结论。</div>
 
 <div class="content">
 <div class="grid">
   <div class="card">
-    <h4>只听本机</h4>
+    <h4>只在本机</h4>
     <p>访问地址 <b>http://127.0.0.1:8765</b>。</p>
-    <p>启动命令是 <b>python run.py</b>，依赖见 requirements.txt。</p>
+    <p>启动是 <b>python run.py</b>，依赖见 requirements.txt。</p>
   </div>
   <div class="card g">
     <h4>逐次分析</h4>
@@ -229,44 +229,20 @@ pre.spec {
   <div class="card o">
     <h4>个人本地原型</h4>
     <p>界面标注 <b>v0.1</b>。</p>
-    <p>版本定位是个人本地原型。多租户生产系统不在这个定位里。</p>
+    <p>个人本地原型，不是多租户生产系统。</p>
   </div>
   <div class="card p">
-    <h4>本文讲到哪</h4>
-    <p>系统是什么、为何这样设计、由哪些部分组成。</p>
-    <p>更细的实现在文档中心 dmp-doc/。</p>
+    <h4>文档中心</h4>
+    <p>更细的实现说明在 <b>dmp-doc/</b>。</p>
+    <p>包括架构、工作流、Workspace、技能和报告。</p>
   </div>
 </div>
 </div>
-
-<div class="note"><b>只讲 iksm/04-DMP-Project/DMP_intro.md。</b>胶片版本是 v1.2.0；界面上的 v0.1 是上游写的产品标注。本版跟上知识中心配图，以及 §7 的完成标记和新的下一条。</div>
-
----
-
-<div class="title"><span class="no">00</span>内容地图</div>
-<div class="gist">顺序跟上游：<em>为什么做成可观测的本地实验室</em>，然后是<em class="g">三条理念</em>、<em class="p">十个模块</em>、运行时结构、数据、本机怎么跑，以及下一步。</div>
-
-<div class="content">
-<div class="vlist">
-  <div class="grid" style="height:auto;">
-    <div class="card"><h4>01 背景</h4><p>三个难点，四个固化对象。</p></div>
-    <div class="card g"><h4>02 三条理念</h4><p>可观测、纯 HTTP、可编程。介绍里的理念停在这三条。</p></div>
-    <div class="card p"><h4>03 十个模块</h4><p>工作台到本机防护。知识中心有一张上游原图。</p></div>
-  </div>
-  <div class="grid" style="height:auto;">
-    <div class="card"><h4>04 架构与技术栈</h4><p>§4.1 的文本结构图按原文保留。运行时没有 LLM SDK。</p></div>
-    <div class="card o"><h4>05 数据结构</h4><p>runs 是不可变快照，calls 是最小观测单元。知识库另有 knowledge.sqlite3。</p></div>
-    <div class="card r"><h4>06–07 运行与下一步</h4><p>§7 第一条标成已完成。第二条是批量实验与研判结果。</p></div>
-  </div>
-</div>
-</div>
-
-<div class="note"><b>溯源：</b>iksm/04-DMP-Project/DMP_intro.md ← zhenggsh/DMP mydoc/DMP_intro.md（commit 2a91221ef066aa8e7d9c06b00140222d52ebb799，intro  rag capacitiy，2026-12-17 20:52 Asia/Shanghai）。</div>
 
 ---
 
 <div class="title"><span class="no">01</span>难点不在发一次请求</div>
-<div class="gist">上游把大模型应用的难点收成三件：<em>调用形态多样</em>、<em class="o">过程无法可见</em>、<em class="r">结果不能分析</em>。后两句标题按原文保留。</div>
+<div class="gist">大模型应用难在三件事：<em>调用形态多样</em>、<em class="o">过程无法可见</em>、<em class="r">结果不能分析</em>。</div>
 
 <div class="content">
 <div class="grid">
@@ -278,99 +254,95 @@ pre.spec {
   <div class="card o">
     <h4>过程无法可见</h4>
     <p>SDK 与 Agent 框架会把协议、重试、工具参数包起来。</p>
-    <p>排障时看不到发给模型的原始 JSON，也难以对比「同一输入、不同参数/模式」的差异。</p>
+    <p>排障时看不到发给模型的原始 JSON，也难以对比同一输入在不同参数或模式下的差异。</p>
   </div>
   <div class="card r">
     <h4>结果不能分析</h4>
-    <p>SQL、图、向量、REST、文件、技能提示词若各自配置，实验不可复现，无法会说记录</p>
+    <p>SQL、图、向量、REST、文件、技能提示词若各自配置，实验不可复现，无法会说记录。</p>
   </div>
 </div>
 </div>
-
-<div class="note"><b>因此做成可观测的本地实验室。</b>上游写明它要做的是这个，通用 Agent 框架是它离开的方向。</div>
 
 ---
 
 <div class="title"><span class="no">01</span>四个固化对象</div>
-<div class="gist">实验把定义冻住，运行把一次执行冻住，调用是最小记账单位，Workspace 让前台实验可以脱离网页再跑。</div>
+<div class="gist">因此做成<em>可观测的本地实验室</em>。实验冻住定义，运行冻住一次执行，调用是最小记账单位。</div>
 
 <div class="content">
 <div class="grid">
   <div class="card">
-    <h4>实验 Experiment</h4>
+    <h4>实验</h4>
     <p>固化提示词、模型、工作流代码与工具授权。</p>
   </div>
   <div class="card g">
-    <h4>运行 Run</h4>
+    <h4>运行</h4>
     <p>不可变快照。一次运行对应一份 spec。</p>
     <p>事后改实验，不影响历史。</p>
   </div>
   <div class="card p">
-    <h4>调用 Call</h4>
+    <h4>调用</h4>
     <p>最小观测单元。</p>
     <p>模型、工具、嵌入、文件、记忆都走同一套记账。</p>
   </div>
   <div class="card o">
-    <h4>Workspace 单向导出</h4>
-    <p>前台实验可以脱离网页独立运行，再按需回导主库。</p>
+    <h4>Workspace</h4>
+    <p>单向导出。前台实验可以脱离网页独立运行，再按需回导主库。</p>
   </div>
 </div>
 </div>
-
-<div class="note"><b>下一页是三条设计理念。</b>可观测、纯 HTTP、可编程。介绍的 §2 写到这里。</div>
 
 ---
 
 <div class="title"><span class="no">02</span>三条设计理念</div>
-<div class="gist">打开封装、剥掉类库、把调用模式写成可以随时改的代码。</div>
+<div class="gist">打开封装，用<em>纯粹的 HTTP</em> 调用模型，把调用方式写成<em class="p">可以随时改的代码</em>。</div>
 
 <div class="content">
 <div class="grid">
   <div class="card">
-    <h4>2.1 可观测</h4>
+    <h4>可观测</h4>
     <p>每一次模型和工具的调用都应留下请求、响应、输出、耗时与评价。</p>
   </div>
   <div class="card g">
-    <h4>2.2 简单调用</h4>
+    <h4>简单调用</h4>
     <p>用纯粹的 HTTP 请求调用大模型。</p>
-    <p>上游写明不使用 LangChain、Google ADK 等类库。</p>
+    <p>不使用 LangChain、Google ADK 等类库。</p>
   </div>
   <div class="card p">
-    <h4>2.3 模式可编程</h4>
-    <p>调用方式写成可编程的模式。</p>
+    <h4>模式可编程</h4>
+    <p>用可编程的模式实现调用方式。</p>
     <p>随时修改，随时实验。</p>
   </div>
 </div>
 </div>
 
-<div class="note"><b>运行时没有 LLM SDK。</b>第三方依赖只有 requirements.txt 里的五条，写在技术栈那一页。权威记录仍出现在 §4.1 的落点里。</div>
-
 ---
 
 <div class="title"><span class="no">03</span>十个模块</div>
-<div class="gist">按用户可见能力与后端职责对照。前四块各有一张上游原图。<em class="g">3.5 知识中心</em>本版也有原图。</div>
+<div class="gist">按用户能看见的能力和后端职责对照。中间是<em class="g">知识中心</em>：切片、试检索，再注册成工具。</div>
 
 <div class="content">
-<div class="grid wrap" style="align-content: flex-start;">
-  <div class="card slim"><h4>3.1 实验工作台</h4><p>提示词、参数、八种 Pattern、授权工具、运行统计。Ctrl+S 写库并导出。</p></div>
-  <div class="card slim"><h4>3.2 调用历史</h4><p>按实验或全局看原始报文和评价。再跑会生成新运行。</p></div>
-  <div class="card slim g"><h4>3.3 模型配置</h4><p>登记 OpenAI 兼容服务。内置 demo 不可改。</p></div>
-  <div class="card slim"><h4>3.4 工具中心</h4><p>引入外部工具。启用停用、默认参数、手动试跑、调用历史。</p></div>
-  <div class="card slim g"><h4>3.5 知识中心</h4><p>上传切片、检索测试、可选外部重排，再注册成工具。</p></div>
-  <div class="card slim p"><h4>3.6 技能中心</h4><p>类型为 skill 的工具实例，核心是 SKILL.md。</p></div>
-  <div class="card slim"><h4>3.7 文档与报告</h4><p>自解释文档。对关键实验自动生成报告。</p></div>
-  <div class="card slim o"><h4>3.8 引擎与 Worker</h4><p>Context 在 engine.py。worker 是子进程入口。</p></div>
-  <div class="card slim"><h4>3.9 Workspace CLI</h4><p>exporter、ws.py、tool_cli、workspace_cli。</p></div>
-  <div class="card slim r" style="flex: 0 1 31%;"><h4>3.10 存储与防护</h4><p>SQLite WAL，加上 app.py 里的 local_guard。</p></div>
+<div class="vlist">
+  <div class="grid" style="height:auto;">
+    <div class="card slim"><h4>实验工作台</h4><p>提示词、参数、八种 Pattern、授权工具、运行统计。</p></div>
+    <div class="card slim"><h4>调用历史</h4><p>原始报文与评价。再跑会生成新运行。</p></div>
+    <div class="card slim g"><h4>模型配置</h4><p>登记 OpenAI 兼容服务。内置 demo 不可改。</p></div>
+    <div class="card slim"><h4>工具中心</h4><p>引入外部工具。启用停用、默认参数、试跑、历史。</p></div>
+    <div class="card slim g"><h4>知识中心</h4><p>把资料切成小块，先试检索，再注册成工具。</p></div>
+  </div>
+  <div class="grid" style="height:auto;">
+    <div class="card slim p"><h4>技能中心</h4><p>类型为 skill 的提示词包。调用时才加载正文。</p></div>
+    <div class="card slim"><h4>文档与报告</h4><p>自解释文档。对关键实验自动生成报告。</p></div>
+    <div class="card slim o"><h4>执行引擎</h4><p>模型、工具、校验、文件和记忆走同一上下文。</p></div>
+    <div class="card slim"><h4>Workspace</h4><p>单向导出。可脱离网页运行，再回导主库。</p></div>
+    <div class="card slim r"><h4>存储与防护</h4><p>SQLite WAL。入口由 local_guard 守在本机。</p></div>
+  </div>
 </div>
 </div>
-
-<div class="note"><b>五张原图都在 mydoc/files。</b>实验工作台、调用历史、模型配置、工具中心、知识中心。知识中心的文件名是 rag_enbedding.png。</div>
 
 ---
 
 <div class="title"><span class="no">03</span>实验工作台</div>
-<div class="gist">编辑提示词、系统提示、温度 / max_tokens / 超时、校验规则和八种 LLM Pattern 的工作流代码。勾选授权工具后运行，并查看本次运行统计。</div>
+<div class="gist">编辑提示词、系统提示、温度 / max_tokens / 超时、校验规则，以及<em>八种 LLM Pattern</em> 的工作流代码。</div>
 
 <div class="content">
 <div class="grid">
@@ -386,24 +358,21 @@ pre.spec {
   <div class="card p">
     <h4>八种 Pattern</h4>
     <p>工作流代码按八种 LLM Pattern 来写。</p>
-    <p>目录里 templates.py 注明：八种模式模板与 default_spec。</p>
   </div>
   <div class="card o">
-    <h4>保存</h4>
+    <h4>保存并看统计</h4>
     <p>Ctrl+S 写库，并触发 Workspace 导出。</p>
     <p>运行后查看本次运行统计。</p>
   </div>
 </div>
 </div>
 
-<div class="note"><b>下一页是上游原图 workspace.png。</b>介绍没有再列这一屏对应的源文件名。</div>
-
 ---
 
 <!-- _class: shot -->
 
-<div class="title"><span class="no">03</span>实验工作台 · 原图</div>
-<div class="gist">上游 <em>files/workspace.png</em>。保存会写库并导出 Workspace。运行统计、输入参数和本次结果在同一屏。</div>
+<div class="title"><span class="no">03</span>实验工作台</div>
+<div class="gist">同一屏编辑参数、运行，并查看本次统计。保存会写出 Workspace。</div>
 
 <div class="content">
   <img class="ui" src="assets/workspace.png" alt="实验工作台：输入参数、模型与系统提示、本次运行统计和输出" />
@@ -411,71 +380,58 @@ pre.spec {
 
 ---
 
-<!-- _class: shot -->
-
-<div class="title"><span class="no">03</span>调用历史 · 原图</div>
-<div class="gist">按实验或全局浏览。可以看原始报文和评价（自动 verdict + 人工 pass/fail）。载入历史输入再跑，会生成<em class="o">新运行</em>，不改旧快照。</div>
+<div class="title"><span class="no">03</span>历史、模型与工具</div>
+<div class="gist">调用可以回看，模型按 OpenAI 兼容服务登记，外部工具在工具中心启用。</div>
 
 <div class="content">
-  <img class="ui" src="assets/invoke_history.png" alt="调用历史：按运行列出状态、调用数、耗时和通过评价" />
+<div class="grid">
+  <div class="card">
+    <h4>调用历史</h4>
+    <p>按实验或全局浏览。</p>
+    <p>查看原始报文，以及评价：自动 verdict，加上人工 pass/fail。</p>
+    <p>载入历史输入再跑，会生成新运行，不改旧快照。</p>
+  </div>
+  <div class="card g">
+    <h4>模型配置</h4>
+    <p>登记 OpenAI 兼容服务：名称、Model ID、Base URL、API Key。</p>
+    <p>内置 <b>demo</b> 不可改。</p>
+  </div>
+  <div class="card o">
+    <h4>工具中心</h4>
+    <p>支持引入外部工具。</p>
+    <p>可以启用或停用、设置默认参数、手动试跑，并查看调用历史。</p>
+  </div>
+</div>
 </div>
 
 ---
 
 <!-- _class: shot -->
 
-<div class="title"><span class="no">03</span>模型配置 · 原图</div>
-<div class="gist">登记 OpenAI 兼容服务：名称、Model ID、Base URL、API Key。内置 <em>demo</em> 不可改。</div>
+<div class="title"><span class="no">03</span>调用历史</div>
+<div class="gist">按实验或全局查看原始报文和评价。再跑会新开一次运行。</div>
 
 <div class="content">
-  <img class="ui" src="assets/model.png" alt="模型配置：内置 Demo 与已登记的 OpenAI 兼容服务，密钥留在本机" />
+  <img class="ui" src="assets/invoke_history.png" alt="调用历史：按运行查看状态、调用与评价" />
 </div>
 
 ---
+
+<!-- _class: shot -->
+
+<div class="title"><span class="no">03</span>模型配置</div>
+<div class="gist">登记 OpenAI 兼容服务。内置 demo 不可改。</div>
+
+<div class="content">
+  <img class="ui" src="assets/model.png" alt="模型配置：内置 Demo 与已登记的 OpenAI 兼容服务" />
+</div>
+
+---
+
+<!-- _class: shot -->
 
 <div class="title"><span class="no">03</span>工具中心</div>
-<div class="gist">支持<em>外部工具的引入</em>。启用停用、默认参数、手动试跑、调用历史。类型名单写在后面的目录注释和 REGISTRY 里。</div>
-
-<div class="content">
-<div class="cols">
-  <div class="col-l">
-    <div class="card" style="height:100%;">
-      <h4>§3.4 写明的操作</h4>
-      <ul class="tight">
-        <li>引入外部工具</li>
-        <li>启用、停用</li>
-        <li>默认参数</li>
-        <li>手动试跑</li>
-        <li>调用历史</li>
-      </ul>
-    </div>
-  </div>
-  <div class="col-r">
-    <div class="card" style="height:100%;">
-      <h4>目录与 REGISTRY</h4>
-      <div class="chips">
-        <span class="chip">sqlite</span>
-        <span class="chip g">graph</span>
-        <span class="chip p">vector</span>
-        <span class="chip">rest</span>
-        <span class="chip o">file</span>
-        <span class="chip">skill</span>
-        <span class="chip g">knowledge</span>
-      </div>
-      <p>tool_adapters.py 的注释，以及 §4.4 的 REGISTRY，列出这七个名字。</p>
-    </div>
-  </div>
-</div>
-</div>
-
-<div class="note"><b>试跑明文 arguments 记在 tool_run_inputs，主键是 run_id。</b>下一页是上游原图 tool_center.png。知识库工具的注册从知识中心讲。</div>
-
----
-
-<!-- _class: shot -->
-
-<div class="title"><span class="no">03</span>工具中心 · 原图</div>
-<div class="gist">上游 <em>files/tool_center.png</em>。可以启用、停用、改默认参数，也可以手动试跑并看调用历史。</div>
+<div class="gist">引入外部工具：启用停用、默认参数、手动试跑、调用历史。</div>
 
 <div class="content">
   <img class="ui" src="assets/tool_center.png" alt="工具中心：外部工具的启用、默认参数与手动试跑" />
@@ -483,7 +439,7 @@ pre.spec {
 
 ---
 
-<div class="title"><span class="no">03</span>知识中心 · 上传并切片</div>
+<div class="title"><span class="no">03</span>知识中心 · 切片</div>
 <div class="gist">入口在左侧「知识库」。可上传 <em>txt、md、csv、json、jsonl</em>。选定切法后点「建立索引」。<em class="o">没建索引的文件不参与检索。</em></div>
 
 <div class="content">
@@ -510,37 +466,34 @@ pre.spec {
 </div>
 </div>
 
-<div class="note"><b>四种切法按 §3.5 的原词。</b>§7 第一条要探索的是「固定大小，按行切分」的效果，上游已标成已完成。下一页是原图 rag_enbedding.png。</div>
-
 ---
 
 <!-- _class: shot -->
 
-<div class="title"><span class="no">03</span>知识中心 · 原图</div>
-<div class="gist">上游 <em>files/rag_enbedding.png</em>。左侧入口是「知识库」。这一屏按条目切片，索引已建立。</div>
+<div class="title"><span class="no">03</span>知识中心</div>
+<div class="gist">左侧入口是「知识库」。资料切片并建立索引后，才能检索。</div>
 
 <div class="content">
-  <img class="ui" src="assets/rag_enbedding.png" alt="知识库：按条目切片并建立索引，列出切出的条文片段" />
+  <img class="ui" src="assets/rag_enbedding.png" alt="知识中心：左侧入口为知识库，按条目切片并建立索引" />
 </div>
 
 ---
 
-<div class="title"><span class="no">03</span>知识中心 · 检索、重排、注册</div>
-<div class="gist">索引完成后先试检索。重排是<em class="o">可选的外部服务</em>。每个知识库只注册一次，实验里勾选该工具即可检索。</div>
+<div class="title"><span class="no">03</span>知识中心 · 检索与注册</div>
+<div class="gist">先试检索。重排用<em class="o">外部服务</em>，DMP 不自带重排模型。每个知识库只注册一次。</div>
 
 <div class="content">
 <div class="grid">
   <div class="card">
     <h4>检索测试</h4>
-    <p>填写查询和 topK。</p>
+    <p>索引完成后，填写查询和 topK。</p>
     <p>选择关键词、向量或混合模式。</p>
     <p>填「条目或关键字」，可以按条号直接找。</p>
   </div>
   <div class="card o">
     <h4>重排（可选）</h4>
-    <p>检索页填写外部服务的地址、模型名和密钥。</p>
-    <p>检索时勾选「重排」。</p>
-    <p><b>DMP 不自带重排模型。</b></p>
+    <p>在检索页填写外部重排服务的地址、模型名和密钥，检索时勾选「重排」。</p>
+    <p>DMP 不自带重排模型。</p>
   </div>
   <div class="card g">
     <h4>注册到工具中心</h4>
@@ -551,321 +504,236 @@ pre.spec {
 </div>
 </div>
 
-<div class="note"><b>重排模型未内置。</b>不填外部服务、不勾选「重排」时，介绍仍把关键词、向量或混合检索留在检索测试里。索引落在 data/knowledge.sqlite3，写在数据结构那一页。</div>
-
 ---
 
 <div class="title"><span class="no">03</span>技能、文档与报告</div>
-<div class="gist"><em>§3.6</em> 技能是一种工具实例。<em>§3.7</em> 文档做系统设计和能力的自解释。报告对关键实验做总结，并自动生成。</div>
+<div class="gist">技能是类型为 <em>skill</em> 的工具。文档解释系统本身，报告总结关键实验。</div>
 
 <div class="content">
 <div class="cols">
-  <div class="col-l vlist">
-    <div class="card slim"><h4>3.6 技能中心</h4><p>类型为 skill。以 SKILL.md 为核心，zip 上传或粘贴新建。模型只看到 name/description，调用时才加载正文。</p></div>
-    <div class="card slim r"><h4>密钥写在散文里认不出</h4><p>脱敏按字段名。上游写明：勿在技能正文中写密钥。</p></div>
+  <div class="col-l">
+    <div class="card r" style="height:100%;">
+      <h4>技能中心</h4>
+      <p>以 SKILL.md 为核心的提示词包，可以 zip 上传，也可以粘贴新建。</p>
+      <p>模型只看到 name / description，调用时才加载正文。</p>
+      <p>不要把密钥写进技能正文。脱敏按字段名，认不出散文里的秘密。</p>
+    </div>
   </div>
   <div class="col-r vlist">
-    <div class="card slim g"><h4>3.7 文档中心</h4><p>进行系统设计和能力的自解释文档。</p></div>
-    <div class="card slim p"><h4>3.7 实验报告</h4><p>对关键实验进行总结，自动生成实验报告。</p></div>
+    <div class="card g">
+      <h4>文档中心</h4>
+      <p>进行系统设计和能力的自解释文档。</p>
+    </div>
+    <div class="card p">
+      <h4>实验报告</h4>
+      <p>对关键实验进行总结，自动生成实验报告。</p>
+    </div>
   </div>
 </div>
 </div>
-
-<div class="note"><b>报告索引仍在数据结构里。</b>experiment_reports 记下 run_id+revision、路径、content_sha256、source_digest。口径细文在 dmp-doc/03-Experiment-Reports.md。</div>
 
 ---
 
-<div class="title"><span class="no">03</span>引擎、Worker 与 Workspace</div>
-<div class="gist"><em>§3.8</em> 的 Context 与 worker，<em>§3.9</em> 的导出和后台 CLI。网页、目录和 standalone 最后都进同一套 <em>Context</em>。</div>
+<div class="title"><span class="no">03</span>引擎、导出与本机边界</div>
+<div class="gist">工作流在<em>同一上下文</em>里执行。实验可以导出后脱离网页运行，独立运行再按需回到主库。</div>
 
 <div class="content">
-<div class="cols">
-  <div class="col-l vlist">
-    <div class="card slim"><h4>3.8 dmp/engine.py</h4><p>Context：ctx.llm / completion / agent / tool / parallel / check / file / memory_*。另有 Demo 逻辑和会话镜像。</p></div>
-    <div class="card slim g"><h4>3.8 dmp/worker.py</h4><p>子进程入口。网页路径是 python -m dmp.worker &lt;run_id&gt;。目录路径是 --workspace / --standalone。</p></div>
-    <div class="card slim p"><h4>3.9 exporter 写出</h4><p>AGENTS.md、SOUL.md、IDENTITY.md、workspace.json、model.json、tools/、skills/、secrets，以及 vendored dmp/。</p></div>
+<div class="vlist">
+  <div class="grid" style="height:auto;">
+    <div class="card">
+      <h4>执行引擎</h4>
+      <p>模型、补全、Agent、工具、并行、校验、文件和记忆走同一上下文。</p>
+      <p>包含 Demo，并镜像会话。</p>
+    </div>
+    <div class="card g">
+      <h4>Worker</h4>
+      <p>以子进程执行一次运行。网页按运行编号启动。</p>
+      <p>也可以从导出目录运行，或独立运行。</p>
+    </div>
   </div>
-  <div class="col-r vlist">
-    <div class="card slim"><h4>3.9 ws.py</h4><p>目录根单一入口：version / status / run / runs / logs / tool。</p></div>
-    <div class="card slim o"><h4>3.9 tool_cli.py</h4><p>外部 Agent 按调用名桥接工具。</p></div>
-    <div class="card slim"><h4>3.9 workspace_cli.py</h4><p>standalone 运行按 run id 幂等回导主库。</p></div>
+  <div class="grid" style="height:auto;">
+    <div class="card p">
+      <h4>目录里的命令</h4>
+      <p>可以查看版本和状态、发起运行、看日志、调用工具。</p>
+      <p>外部 Agent 按调用名桥接工具。</p>
+    </div>
+    <div class="card o">
+      <h4>回导与防护</h4>
+      <p>独立运行可按运行编号幂等回导主库。</p>
+      <p>主库使用 SQLite WAL，实验和项目会落盘。local_guard 把入口守在本机。</p>
+    </div>
   </div>
 </div>
 </div>
-
-<div class="note"><b>模型 key 的文件形态：</b>workspaces/.../model.json 里用 { "$secret": "model.api_key" }。主库 models.api_key 按上游写明是明文存本机库。</div>
 
 ---
 
-<div class="title"><span class="no">03</span>存储与本机防护</div>
-<div class="gist"><em>§3.10</em> 点了两处：<em>dmp/store.py</em> 管库和落盘，<em class="g">dmp/app.py</em> 的中间件是 local_guard。</div>
+<div class="title"><span class="no">04</span>运行时路径</div>
+<div class="gist">浏览器进本机服务，一次运行在引擎里留痕。主库是<em>权威记录</em>，Workspace 是单向导出。</div>
 
 <div class="content">
-<div class="grid">
-  <div class="card">
-    <h4>dmp/store.py</h4>
-    <p>路径常量、SQLite WAL、建表。</p>
-    <p>实验和项目落盘也从这里走。</p>
-  </div>
-  <div class="card g">
-    <h4>dmp/app.py</h4>
-    <p>中间件 local_guard。</p>
-    <p>§3.10 的原文停在这个名字。</p>
-  </div>
-  <div class="card p">
-    <h4>运行时图里的令牌</h4>
-    <p>§4.1 的箭头写着 HTTP + local_guard + X-DMP-Token。</p>
-    <p>那一行按结构图保留，不在这一页另加规则。</p>
-  </div>
+<div class="stack">
+  <div class="card"><h4>浏览器</h4><p>原生 HTML / CSS / JS。</p></div>
+  <div class="card"><h4>本机入口</h4><p>HTTP，经过 local_guard，并带 X-DMP-Token。</p></div>
+  <div class="card"><h4>应用</h4><p>项目、实验、模型、工具、知识中心、技能、文档、报告。</p></div>
+  <div class="card"><h4>Worker</h4><p>按一次运行执行工作流，也可以只试跑工具。</p></div>
+  <div class="card"><h4>引擎</h4><p>每次调用留痕。模型走 HTTP 或内置 Demo。工具须已授权。</p></div>
+  <div class="card"><h4>落点</h4><p>data/dmp.sqlite3 权威记录 · data/knowledge.sqlite3 知识库索引 · workspaces/ 单向导出 · 报告 Markdown。</p></div>
 </div>
-</div>
-
-<div class="note"><b>下一页是 §4.1 的文本结构图。</b>上游没有 mermaid 代码块，结构图按原文放进等宽块。</div>
-
----
-
-<!-- _class: diagram -->
-
-<div class="title"><span class="no">04</span>运行时结构</div>
-<div class="gist">节点、箭头和落点与上游 §4.1 的文本结构图相同。该介绍没有 mermaid 代码块，这里按原文保留。</div>
-
-<div class="content">
-<pre>浏览器（static/ 原生 HTML/CSS/JS）
-        │  HTTP + local_guard + X-DMP-Token
-        ▼
-dmp/app.py（FastAPI）
-  · 项目 / 实验 / 模型 / 工具 / 知识库 / 技能 / 文档 / 报告
-  · launch()：INSERT runs（脱敏 spec）→ 子进程
-  · monitor：180 秒上限；取消则 kill 子进程
-        │
-        ▼
-python -m dmp.worker &lt;run_id&gt;
-  · 工具试跑：Context.tool(...)
-  · 否则 exec(spec.code) → await main(ctx)
-        │
-        ▼
-dmp/engine.py · Context
-  · begin/end 留痕（calls 表）
-  · 模型：httpx Chat Completions 或 Demo
-  · 工具：tool_catalog 授权 + tool_adapters.REGISTRY
-        │
-        ├─ data/dmp.sqlite3          权威记录
-        ├─ data/knowledge.sqlite3    知识库索引
-        ├─ workspaces/&lt;实验ID&gt;/  单向导出（会话、记忆、文件区）
-        └─ dmp-doc/reports/      报告 Markdown</pre>
 </div>
 
 ---
 
 <div class="title"><span class="no">04</span>同一套引擎</div>
-<div class="gist">上游小标题写「两条入口」，表里有三行，三行都保留。工作流负责调用顺序和提示；进程生死、第 51 次调用和非流式协议由引擎与 <em>app.launch / monitor</em> 约束。</div>
+<div class="gist">网页、导出目录和独立运行都进这套引擎。工作流安排调用顺序和提示，引擎守住次数、时间和是否继续。</div>
 
 <div class="content">
 <div class="cols">
   <div class="col-l vlist">
-    <div class="card slim"><h4>网页运行</h4><p>主库已有 run 行。worker 只按 run_id 执行。</p></div>
-    <div class="card slim g"><h4>ws.py run / --workspace</h4><p>从目录装配 spec，在主库建 run。实验须仍存在。</p></div>
+    <div class="card slim"><h4>网页运行</h4><p>主库里已有这次运行。Worker 只按运行编号执行。</p></div>
+    <div class="card slim g"><h4>ws.py run / --workspace</h4><p>从目录装配 spec，在主库建一次运行。实验须仍存在。</p></div>
     <div class="card slim p"><h4>--standalone</h4><p>数据落在目录 .dmp_data/，不读写主库。运行名带「· 独立运行」。</p></div>
   </div>
   <div class="col-r vlist">
-    <div class="card slim o"><h4>执行上限</h4><p>同时最多 4 个运行。每次最多 50 次调用。整体约 180 秒。单请求超时 1–120 秒。</p></div>
-    <div class="card slim"><h4>导演与约束</h4><p>工作流是「导演」。进程生死、第 51 次调用、非流式协议由引擎与 app.launch / monitor 约束。</p></div>
+    <div class="card slim o">
+      <h4>执行上限</h4>
+      <p>同时最多 4 个运行。</p>
+      <p>每次最多 50 次调用。</p>
+      <p>整体约 180 秒。单次请求超时 1–120 秒。</p>
+    </div>
+    <div class="card slim">
+      <h4>导演与约束</h4>
+      <p>工作流是导演。引擎约束进程是否继续、第 51 次调用，以及非流式协议。</p>
+    </div>
   </div>
 </div>
 </div>
-
-<div class="note"><b>launch() 先 INSERT 脱敏 spec，再拉起子进程。</b>monitor 到 180 秒上限；取消则 kill 子进程。</div>
-
----
-
-<!-- _class: tree -->
-
-<div class="title"><span class="no">04</span>目录与 Workspace 形态</div>
-<div class="gist">左边是仓库顶层，右边是保存实验时生成的 <em>workspaces/&lt;实验ID&gt;/</em>。<em>knowledge.py</em> 负责切片、索引与检索。data/、projects/、workspaces/ 在上游标了 gitignore。</div>
-
-<div class="content">
-<div class="cols">
-  <div class="col-l">
-<pre>run.py                 # uvicorn：127.0.0.1:8765
-requirements.txt       # 五条依赖
-dmp/                   # 后端扁平模块
-  app.py  engine.py  worker.py  store.py
-  templates.py  tool_catalog.py
-  tool_adapters.py  knowledge.py
-  exporter.py  ws.py  tool_cli.py  workspace_cli.py
-  reports.py  documents.py  data_tools.py
-static/                # 无构建前端
-dmp-doc/               # 文档 + reports/
-tests/  openspec/  mydoc/
-data/  projects/  workspaces/</pre>
-  </div>
-  <div class="col-r">
-<pre>workspaces/&lt;实验ID&gt;/
-  AGENTS.md  SOUL.md  IDENTITY.md
-  workspace.json  model.json
-  tools/*.json
-  skills/&lt;调用名&gt;/
-  ws.py  dmp/（vendored）
-  secrets.local.json
-  sessions/  memory/MEMORY.md  files/
-  manifest.json
-  requirements-workspace.txt
-  .dmp_data/   # 仅 standalone 后出现</pre>
-  </div>
-</div>
-</div>
-
-<div class="note"><b>两行注释按目录原文。</b>templates.py：八种模式模板与 default_spec。data_tools.py：旧默认工具与演示 embedding。tool_adapters.py：sqlite/graph/vector/rest/skill/file/knowledge。</div>
 
 ---
 
 <div class="title"><span class="no">04</span>技术栈</div>
-<div class="gist">标准库优先，模块是单文件扁平的。运行时<em class="o">没有 LLM SDK</em>。第三方依赖只有 requirements.txt 的五条。</div>
-
-<div class="content">
-<div class="grid wrap">
-  <div class="card slim"><h4>Python 3 · asyncio</h4><p>语言与并发。标准库优先。</p></div>
-  <div class="card slim g"><h4>FastAPI + Uvicorn</h4><p>无 Docker、无反向代理假设。</p></div>
-  <div class="card slim"><h4>原生 HTML/CSS/JS</h4><p>无 Node 构建、无前端框架。tools.js 等以 // UI bindings 分隔，便于 vm 测试。</p></div>
-  <div class="card slim p"><h4>SQLite WAL</h4><p>dmp.sqlite3 主库。knowledge.sqlite3 知识库。sandbox.sqlite3 演示 SQL、图、向量。</p></div>
-  <div class="card slim o"><h4>httpx</h4><p>模型，以及 REST / Neo4j / Qdrant。</p></div>
-  <div class="card slim"><h4>jsonschema · markdown-it-py</h4><p>工具参数与模型可见 schema。文档中心与报告的渲染。</p></div>
-  <div class="card slim g"><h4>OpenSpec</h4><p>openspec/specs/ 与 openspec/changes/。</p></div>
-  <div class="card slim"><h4>测试</h4><p>pytest + httpx TestClient。Node 内置 assert。DMP_DATA_DIR 隔离临时库。</p></div>
-  <div class="card slim r"><h4>五条依赖</h4><p>fastapi、uvicorn、httpx、jsonschema、markdown-it-py。</p></div>
-</div>
-</div>
-
-<div class="note"><b>data_tools.py</b>在目录里标为旧默认工具与演示 embedding。httpx 仍用于模型，以及 REST / Neo4j / Qdrant。</div>
-
----
-
-<div class="title"><span class="no">05</span>权威库里有哪些表</div>
-<div class="gist">字段细节留在知识条目。这一页按上游 §4.4 点名主库 <em>data/dmp.sqlite3</em>。知识库索引不在这个文件里。</div>
+<div class="gist">标准库优先。运行时<em class="o">没有 LLM SDK</em>。第三方依赖只有 requirements.txt 里的五条。</div>
 
 <div class="content">
 <div class="vlist">
-  <div class="card slim"><h4>projects · experiments · models</h4><p>项目是文件夹。experiments.spec 是当前可编辑定义，权威在库里。models 含 base_url 与 api_key；demo 为内置；key 明文存本机库。</p></div>
-  <div class="card slim g"><h4>runs</h4><p>一次运行的不可变快照。status：running / success / error / cancelled。spec 是启动瞬间的脱敏 spec。工具测试的 experiment_id 可为 NULL。</p></div>
-  <div class="card slim p"><h4>calls</h4><p>最小观测单元。kind：model / tool / embedding / memory 等。request、response、output、usage（仅 model/embedding）、verdict、check_detail、manual_verdict、parent_call_id、tool_instance_id。</p></div>
-  <div class="card slim o"><h4>工具与其余</h4><p>tool_instances（call_name 唯一）、tool_versions。settings、tool_run_inputs、experiment_reports。</p></div>
+  <div class="grid" style="height:auto;">
+    <div class="card slim"><h4>Python 3 · asyncio</h4><p>标准库优先，单文件扁平模块。</p></div>
+    <div class="card slim g"><h4>FastAPI + Uvicorn</h4><p>无 Docker，也不假设前面有反向代理。</p></div>
+    <div class="card slim"><h4>原生 HTML / CSS / JS</h4><p>无 Node 构建，无前端框架。</p></div>
+    <div class="card slim p"><h4>SQLite WAL</h4><p>dmp.sqlite3 主库。knowledge.sqlite3 知识库。sandbox.sqlite3 演示 SQL、图、向量。</p></div>
+  </div>
+  <div class="grid" style="height:auto;">
+    <div class="card slim o"><h4>httpx</h4><p>模型走 Chat Completions，以及 REST、Neo4j、Qdrant。</p></div>
+    <div class="card slim"><h4>jsonschema</h4><p>校验工具参数，以及模型可见的 schema。</p></div>
+    <div class="card slim g"><h4>markdown-it-py</h4><p>渲染文档中心和实验报告。</p></div>
+    <div class="card slim p"><h4>OpenSpec</h4><p>规格放在 openspec/specs/ 与 openspec/changes/。</p></div>
+  </div>
+  <div class="card slim r">
+    <h4>五条依赖</h4>
+    <p>fastapi、uvicorn、httpx、jsonschema、markdown-it-py。运行时没有 LLM SDK。</p>
+  </div>
 </div>
 </div>
-
-<div class="note"><b>error 字段按上游写明已脱敏。</b>知识库、文件、索引版本和切片在 data/knowledge.sqlite3。运行时图把 dmp.sqlite3 标成权威记录。</div>
 
 ---
 
-<div class="title"><span class="no">05</span>文件、适配器与知识库</div>
-<div class="gist">库是权威记录之后，这些路径仍按上游列出。知识库是另一份本机库，和 sandbox 里的演示向量分开。</div>
+<div class="title"><span class="no">04</span>数据记在哪里</div>
+<div class="gist">主库记下<em>可编辑的实验</em>和<em class="g">不可变的运行</em>。知识库索引单独存放，和演示库里的向量分开。</div>
 
 <div class="content">
-<div class="cols">
-  <div class="col-l">
-    <div class="card" style="height:100%;">
-      <ul class="tight">
-        <li><b>projects/&lt;项目ID&gt;/&lt;实验ID&gt;.json</b> { name, spec }</li>
-        <li><b>workspace.json</b> experiment_id、spec、tools 列表、limits</li>
-        <li><b>model.json</b> 模型快照；key 用 $secret</li>
-        <li><b>tools/&lt;call_name&gt;.json</b> 配置、defaults、model_schema</li>
-        <li><b>sessions/&lt;run_id&gt;/messages.jsonl</b> agent 对话镜像</li>
-        <li><b>memory/MEMORY.md</b> ctx.memory_read / write</li>
-        <li><b>dmp-doc/reports/&lt;run_id&gt;/report-vN.md</b> 报告正文</li>
-      </ul>
+<div class="vlist">
+  <div class="grid" style="height:auto;">
+    <div class="card slim">
+      <h4>主库 · 权威记录</h4>
+      <p>data/dmp.sqlite3。项目是文件夹。experiments.spec 是当前可编辑定义。</p>
+      <p>模型档案含名称、Model ID、地址和密钥；demo 为内置。密钥明文存在本机库；导出时写成引用。</p>
+    </div>
+    <div class="card slim g">
+      <h4>运行 · 不可变快照</h4>
+      <p>一次运行一份 spec，取启动那一刻，并做脱敏。</p>
+      <p>状态：running / success / error / cancelled。事后改实验不影响这次运行。</p>
     </div>
   </div>
-  <div class="col-r vlist">
-    <div class="card slim o"><h4>知识库</h4><p>knowledge.sqlite3 存库、文件、索引版本、切片。向量为小端 float32，余弦在进程内计算。原文在 knowledge-files/&lt;库ID&gt;/&lt;文件ID&gt;。</p></div>
-    <div class="card slim g"><h4>REGISTRY</h4><p>sqlite、graph、vector、rest、skill、file、knowledge。AdapterResult：value / request / response / usage / error。</p></div>
-    <div class="card slim"><h4>与演示向量分开</h4><p>知识库索引与 sandbox.sqlite3 里的演示向量无关。</p></div>
+  <div class="grid" style="height:auto;">
+    <div class="card slim p">
+      <h4>调用 · 最小观测单元</h4>
+      <p>种类包括模型、工具、嵌入、记忆等。记下请求、响应、输出、耗时和评价。</p>
+      <p>用量只出现在模型和嵌入上。失败原因会脱敏。</p>
+    </div>
+    <div class="card slim o">
+      <h4>知识库索引</h4>
+      <p>knowledge.sqlite3 存库、文件、索引版本和切片。向量是小端 float32，余弦在进程内计算。</p>
+      <p>原文在 data/knowledge-files/。与 sandbox.sqlite3 里的演示向量无关。</p>
+    </div>
+  </div>
+  <div class="card slim">
+    <h4>工具实例</h4>
+    <p>调用名唯一，配置按版本保存。适配类型：sqlite、graph、vector、rest、skill、file、knowledge。</p>
   </div>
 </div>
 </div>
-
-<div class="note"><b>主库 key 与导出引用是两处写法。</b>models.api_key 明文存本机库；model.json 写成 { "$secret": "model.api_key" }。</div>
 
 ---
 
-<div class="title"><span class="no">06</span>如何运行</div>
-<div class="gist">命令按上游 PowerShell 摘要保留。首次启动建库，并创建示例项目与实验。建议先用 Demo 跑「基础问答」，再试并行模板与工具调用。</div>
+<div class="title"><span class="no">05</span>如何运行</div>
+<div class="gist">三条命令在本机拉起。首次启动会建库，并创建示例项目与实验。后台要先保存实验，目录才会出现。</div>
 
 <div class="content">
 <div class="cols">
   <div class="col-l vlist">
-    <div class="card slim"><h4>本机</h4><p>python -m venv .venv</p><p>python -m pip install -r requirements.txt</p><p>python run.py</p><p>浏览器打开 http://127.0.0.1:8765</p></div>
-    <div class="card slim g"><h4>后台</h4><p>先保存实验，生成目录。</p><p>python workspaces\&lt;实验ID&gt;\ws.py status</p><p>python workspaces\&lt;实验ID&gt;\ws.py run</p></div>
+    <div class="card">
+      <h4>本机</h4>
+      <p>python -m venv .venv</p>
+      <p>python -m pip install -r requirements.txt</p>
+      <p>python run.py</p>
+      <p>浏览器打开 http://127.0.0.1:8765</p>
+    </div>
+    <div class="card g slim">
+      <h4>建议的第一轮</h4>
+      <p>先用 Demo 跑「基础问答」，再试并行模板与工具调用。</p>
+    </div>
   </div>
   <div class="col-r">
-    <div class="card" style="height:100%;">
-      <h4>相关文档</h4>
-      <ul class="tight">
-        <li><b>00</b> 系统架构，Context 与 completion</li>
-        <li><b>01</b> 工作流语法</li>
-        <li><b>04</b> Workspace 与 ws.py</li>
-        <li><b>05</b> 技能包约定</li>
-        <li><b>03</b> 报告口径</li>
-        <li><b>AGENTS.md</b> 面向编码代理的模块与安全约定</li>
-      </ul>
+    <div class="card o" style="height:100%;">
+      <h4>后台</h4>
+      <p>先保存实验，生成目录。</p>
+      <p>python workspaces\&lt;实验ID&gt;\ws.py status</p>
+      <p>python workspaces\&lt;实验ID&gt;\ws.py run</p>
     </div>
   </div>
 </div>
 </div>
 
-<div class="note"><b>文档路径都在 dmp-doc/ 与仓库根的 AGENTS.md。</b>文件名按上游表保留，编号顺序也按那张表。下一页是 §7。</div>
+---
+
+<div class="title"><span class="no">06</span>相关文档</div>
+<div class="gist">文档中心 <em>dmp-doc/</em> 写架构、工作流、Workspace、技能和报告。AGENTS.md 写给编码代理。</div>
+
+<div class="content">
+<div class="grid wrap">
+  <div class="card slim"><h4>00 系统架构设计</h4><p>Context 咽喉、completion 协议层。</p></div>
+  <div class="card slim g"><h4>01 工作流语法</h4><p>Python Pattern for Calling LLM。</p></div>
+  <div class="card slim"><h4>04 实验工作区</h4><p>导出目录与 ws.py。</p></div>
+  <div class="card slim p"><h4>05 技能中心</h4><p>技能包约定。</p></div>
+  <div class="card slim o"><h4>03 实验报告</h4><p>报告口径。</p></div>
+  <div class="card slim"><h4>AGENTS.md</h4><p>面向编码代理的模块与安全约定。</p></div>
+</div>
+</div>
 
 ---
 
 <div class="title"><span class="no">07</span>下一步工作</div>
-<div class="gist">上游列了两条。第一条写明<em class="g">已完成</em>。第二条是批量实验运行，以及大模型研判结果的设计。</div>
+<div class="gist">RAG 切分配置的效果探索<em class="g">已经完成</em>。接下来是批量实验运行，以及大模型研判结果的设计。</div>
 
 <div class="content">
 <div class="grid">
   <div class="card g">
-    <h4>1 · 已完成</h4>
-    <p>探索 RAG 的切分配置及其效果。</p>
-    <p>上游点名的切法是：固定大小，按行切分。</p>
+    <h4>切分效果 · 已完成</h4>
+    <p>探索 RAG 的切分配置（固定大小，按行切分）及其效果。</p>
   </div>
   <div class="card o">
-    <h4>2 · 写在下一步</h4>
-    <p>批量实验运行。</p>
-    <p>大模型研判结果的设计。</p>
-    <p>介绍没有再标完成或未开展。</p>
-  </div>
-  <div class="card">
-    <h4>§3.5 已经写明的能力</h4>
-    <p>按行、按条目、按关键词、按固定长度。</p>
-    <p>上传、建立索引、检索测试、可选外部重排、注册一次。</p>
+    <h4>批量实验与研判</h4>
+    <p>批量实验运行，大模型研判结果的设计。</p>
   </div>
 </div>
 </div>
-
-<div class="note"><b>第一条的完成标记按原文。</b>「及其效果- 已完成」连在同一句里。切分效果的数字不在这篇介绍中，本页不补。</div>
-
----
-
-<div class="title"><span class="no">07</span>收束</div>
-<div class="gist">本版介绍闭环的是本机实验室，知识中心把资料切片、试检索、注册成工具，再交给实验调用。§7 第一条已经标成完成。</div>
-
-<div class="content">
-<div class="grid">
-  <div class="card g">
-    <h4>介绍里有的</h4>
-    <p>单用户、本机、OpenAI 兼容调用、内置 demo、八种 LLM Pattern、调用留痕、单向 Workspace。</p>
-    <p>知识中心：上传切片、检索测试、可选外部重排、每个库注册一次。</p>
-    <p>重排模型不自带。</p>
-  </div>
-  <div class="card">
-    <h4>图是这五张</h4>
-    <p>实验工作台、调用历史、模型配置、工具中心、知识中心。</p>
-    <p>二进制与 zhenggsh/DMP mydoc/files 相同。知识中心文件名是 rag_enbedding.png。</p>
-    <p>§4.1 的结构图按原文文本保留，上游没有 mermaid 块。</p>
-  </div>
-  <div class="card o">
-    <h4>§7</h4>
-    <p>探索 RAG 切分配置（固定大小，按行切分）及其效果：已完成。</p>
-    <p>批量实验运行，大模型研判结果的设计：列在下一步。</p>
-  </div>
-</div>
-</div>
-
-<div class="note"><b>溯源：</b>iksm/04-DMP-Project/DMP_intro.md ← zhenggsh/DMP mydoc/DMP_intro.md（commit 2a91221ef066aa8e7d9c06b00140222d52ebb799，2026-12-17 20:52 Asia/Shanghai）。本版 v1.2.0。</div>
