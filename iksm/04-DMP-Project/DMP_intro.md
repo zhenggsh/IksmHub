@@ -1,7 +1,5 @@
 # DMP · Dive Model Platform 系统介绍
 
-> 来源：zhenggsh/DMP mydoc/DMP_intro.md（commit 2a91221ef066aa8e7d9c06b00140222d52ebb799，2026-12-17）
-
 DMP 是一个**本机运行、单用户**的大模型调用探索与测试平台，打开大模型的调用过程，把每一次调用的原始请求、响应、耗时、Token 用量与校验结论逐次分析。
 
 - 访问地址：`http://127.0.0.1:8765`（仅本机）

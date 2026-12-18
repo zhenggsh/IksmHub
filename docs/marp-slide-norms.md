@@ -1,5 +1,7 @@
 # IksmHub Marp / HTML 胶片规范（2026-12-16）
 
+> 内容取舍与叙事标准见仓库根目录 [SLIDE-STANDARD.md](../SLIDE-STANDARD.md)。本文件只保留视觉与导出细则。
+
 从现有 `marp/*/slides.md`（PIS/AOS/DMP 等）归纳。生成新 slide 必须遵守。
 
 ## 1. Front-matter（强制）
@@ -66,7 +68,7 @@ version: vX.Y.Z
 - `.content` 直接子元素依次 `fadeUp`（每项 delay +0.1s）。
 - 一页一事：题眼说清「这一页只讲什么」；细节进卡片/列表，不堆长文。
 - 截图页：题眼极短 + 大图；说明进 `.note`。
-- 末页溯源：在 `.note` 写 `iksm/...` 与源仓 commit/路径。
+- 页脚 `.note` 仅写与系统相关的一句边界（须能在 intro 找到依据）；版本与溯源写在 Git 提交与 catalog，不写在胶片上（见 SLIDE-STANDARD.md）。
 
 ## 6. HTML 导出要求
 
