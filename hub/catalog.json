@@ -2,7 +2,7 @@
   "repo": "zhenggsh/IksmHub",
   "branch": "master",
   "htmlPreviewPrefix": "https://htmlpreview.github.io/?",
-  "note": "清单按 master 真实目录。2026-12-16：同步各仓 intro；PIS 默认 v1.3.0；OAP 默认 v1.1.0（含运维与新截图）；新增 07 OBA v1.0.0。规范见 docs/marp-slide-norms.md。 2026-12-16: DMP intro@bd09b7f → marp/output 004 v1.1.0 (3.5 知识库). 2026-12-18: SLIDE-STANDARD.md; DMP 004 default v1.2.0. 2026-12-19: DMP 004 default v2.0.2 (titles follow DMP_intro.md). 2026-12-19: DMP 004 default v2.0.3 (short image+text pages use 70/30 split). 2026-12-19: DMP 004 default v2.0.4 (image and text bottoms aligned). 2026-12-19: DMP 004 default v2.0.5 (image and text tops aligned).",
+  "note": "清单按 master 真实目录。2026-12-16：同步各仓 intro；PIS 默认 v1.3.0；OAP 默认 v1.1.0（含运维与新截图）；新增 07 OBA v1.0.0。规范见 docs/marp-slide-norms.md。 2026-12-16: DMP intro@bd09b7f → marp/output 004 v1.1.0 (3.5 知识库). 2026-12-18: SLIDE-STANDARD.md; DMP 004 default v1.2.0. 2026-12-19: DMP 004 default v2.0.2 (titles follow DMP_intro.md). 2026-12-19: DMP 004 default v2.0.3 (short image+text pages use 70/30 split). 2026-12-19: DMP 004 default v2.0.4 (image and text bottoms aligned). 2026-12-19: DMP 004 default v2.0.5 (image and text tops aligned). 2026-12-19: DMP 004 keeps only v2.0.1; other DMP deck versions removed.",
   "themes": [
     {
       "id": "01",
@@ -106,45 +106,13 @@
         {
           "title": "DMP · Dive Model Platform 系统介绍",
           "path": "iksm/04-DMP-Project/DMP_intro.md",
-          "html": "output/004-DMP-Project/v2.0.5/slides.html",
+          "html": "output/004-DMP-Project/v2.0.1/slides.html",
           "deckId": "004",
-          "version": "v2.0.5",
+          "version": "v2.0.1",
           "exports": [
-            {
-              "version": "v1.0.0",
-              "html": "output/004-DMP-Project/v1.0.0/slides.html"
-            },
-            {
-              "version": "v1.0.1",
-              "html": "output/004-DMP-Project/v1.0.1/slides.html"
-            },
-            {
-              "version": "v1.1.0",
-              "html": "output/004-DMP-Project/v1.1.0/slides.html"
-            },
-            {
-              "version": "v1.2.0",
-              "html": "output/004-DMP-Project/v1.2.0/slides.html"
-            },
             {
               "version": "v2.0.1",
               "html": "output/004-DMP-Project/v2.0.1/slides.html"
-            },
-            {
-              "version": "v2.0.2",
-              "html": "output/004-DMP-Project/v2.0.2/slides.html"
-            },
-            {
-              "version": "v2.0.3",
-              "html": "output/004-DMP-Project/v2.0.3/slides.html"
-            },
-            {
-              "version": "v2.0.4",
-              "html": "output/004-DMP-Project/v2.0.4/slides.html"
-            },
-            {
-              "version": "v2.0.5",
-              "html": "output/004-DMP-Project/v2.0.5/slides.html"
             }
           ]
         }
@@ -403,84 +371,6 @@
       "outputPath": "output/004-DMP-Project",
       "versions": [
         {
-          "version": "v1.0.0",
-          "marp": "marp/004-DMP-Project/v1.0.0/slides.md",
-          "output": "output/004-DMP-Project/v1.0.0/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": 27,
-          "marpAssets": [
-            "marp/004-DMP-Project/v1.0.0/assets/invoke_history.png",
-            "marp/004-DMP-Project/v1.0.0/assets/model.png",
-            "marp/004-DMP-Project/v1.0.0/assets/tool_center.png",
-            "marp/004-DMP-Project/v1.0.0/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v1.0.0/assets/invoke_history.png",
-            "output/004-DMP-Project/v1.0.0/assets/model.png",
-            "output/004-DMP-Project/v1.0.0/assets/tool_center.png",
-            "output/004-DMP-Project/v1.0.0/assets/workspace.png"
-          ]
-        },
-        {
-          "version": "v1.0.1",
-          "marp": "marp/004-DMP-Project/v1.0.1/slides.md",
-          "output": "output/004-DMP-Project/v1.0.1/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": null,
-          "marpAssets": [
-            "marp/004-DMP-Project/v1.0.1/assets/invoke_history.png",
-            "marp/004-DMP-Project/v1.0.1/assets/model.png",
-            "marp/004-DMP-Project/v1.0.1/assets/tool_center.png",
-            "marp/004-DMP-Project/v1.0.1/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v1.0.1/assets/invoke_history.png",
-            "output/004-DMP-Project/v1.0.1/assets/model.png",
-            "output/004-DMP-Project/v1.0.1/assets/tool_center.png",
-            "output/004-DMP-Project/v1.0.1/assets/workspace.png"
-          ]
-        },
-        {
-          "version": "v1.1.0",
-          "marp": "marp/004-DMP-Project/v1.1.0/slides.md",
-          "output": "output/004-DMP-Project/v1.1.0/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": 31,
-          "marpAssets": [
-            "marp/004-DMP-Project/v1.1.0/assets/invoke_history.png",
-            "marp/004-DMP-Project/v1.1.0/assets/model.png",
-            "marp/004-DMP-Project/v1.1.0/assets/tool_center.png",
-            "marp/004-DMP-Project/v1.1.0/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v1.1.0/assets/invoke_history.png",
-            "output/004-DMP-Project/v1.1.0/assets/model.png",
-            "output/004-DMP-Project/v1.1.0/assets/tool_center.png",
-            "output/004-DMP-Project/v1.1.0/assets/workspace.png"
-          ]
-        },
-        {
-          "version": "v1.2.0",
-          "marp": "marp/004-DMP-Project/v1.2.0/slides.md",
-          "output": "output/004-DMP-Project/v1.2.0/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": 24,
-          "marpAssets": [
-            "marp/004-DMP-Project/v1.2.0/assets/invoke_history.png",
-            "marp/004-DMP-Project/v1.2.0/assets/model.png",
-            "marp/004-DMP-Project/v1.2.0/assets/rag_enbedding.png",
-            "marp/004-DMP-Project/v1.2.0/assets/tool_center.png",
-            "marp/004-DMP-Project/v1.2.0/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v1.2.0/assets/invoke_history.png",
-            "output/004-DMP-Project/v1.2.0/assets/model.png",
-            "output/004-DMP-Project/v1.2.0/assets/rag_enbedding.png",
-            "output/004-DMP-Project/v1.2.0/assets/tool_center.png",
-            "output/004-DMP-Project/v1.2.0/assets/workspace.png"
-          ]
-        },
-        {
           "version": "v2.0.1",
           "marp": "marp/004-DMP-Project/v2.0.1/slides.md",
           "output": "output/004-DMP-Project/v2.0.1/slides.html",
@@ -499,90 +389,6 @@
             "output/004-DMP-Project/v2.0.1/assets/rag_enbedding.png",
             "output/004-DMP-Project/v2.0.1/assets/tool_center.png",
             "output/004-DMP-Project/v2.0.1/assets/workspace.png"
-          ]
-        },
-        {
-          "version": "v2.0.2",
-          "marp": "marp/004-DMP-Project/v2.0.2/slides.md",
-          "output": "output/004-DMP-Project/v2.0.2/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": 36,
-          "marpAssets": [
-            "marp/004-DMP-Project/v2.0.2/assets/invoke_history.png",
-            "marp/004-DMP-Project/v2.0.2/assets/model.png",
-            "marp/004-DMP-Project/v2.0.2/assets/rag_enbedding.png",
-            "marp/004-DMP-Project/v2.0.2/assets/tool_center.png",
-            "marp/004-DMP-Project/v2.0.2/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v2.0.2/assets/invoke_history.png",
-            "output/004-DMP-Project/v2.0.2/assets/model.png",
-            "output/004-DMP-Project/v2.0.2/assets/rag_enbedding.png",
-            "output/004-DMP-Project/v2.0.2/assets/tool_center.png",
-            "output/004-DMP-Project/v2.0.2/assets/workspace.png"
-          ]
-        },
-        {
-          "version": "v2.0.3",
-          "marp": "marp/004-DMP-Project/v2.0.3/slides.md",
-          "output": "output/004-DMP-Project/v2.0.3/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": 32,
-          "marpAssets": [
-            "marp/004-DMP-Project/v2.0.3/assets/invoke_history.png",
-            "marp/004-DMP-Project/v2.0.3/assets/model.png",
-            "marp/004-DMP-Project/v2.0.3/assets/rag_enbedding.png",
-            "marp/004-DMP-Project/v2.0.3/assets/tool_center.png",
-            "marp/004-DMP-Project/v2.0.3/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v2.0.3/assets/invoke_history.png",
-            "output/004-DMP-Project/v2.0.3/assets/model.png",
-            "output/004-DMP-Project/v2.0.3/assets/rag_enbedding.png",
-            "output/004-DMP-Project/v2.0.3/assets/tool_center.png",
-            "output/004-DMP-Project/v2.0.3/assets/workspace.png"
-          ]
-        },
-        {
-          "version": "v2.0.4",
-          "marp": "marp/004-DMP-Project/v2.0.4/slides.md",
-          "output": "output/004-DMP-Project/v2.0.4/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": 32,
-          "marpAssets": [
-            "marp/004-DMP-Project/v2.0.4/assets/invoke_history.png",
-            "marp/004-DMP-Project/v2.0.4/assets/model.png",
-            "marp/004-DMP-Project/v2.0.4/assets/rag_enbedding.png",
-            "marp/004-DMP-Project/v2.0.4/assets/tool_center.png",
-            "marp/004-DMP-Project/v2.0.4/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v2.0.4/assets/invoke_history.png",
-            "output/004-DMP-Project/v2.0.4/assets/model.png",
-            "output/004-DMP-Project/v2.0.4/assets/rag_enbedding.png",
-            "output/004-DMP-Project/v2.0.4/assets/tool_center.png",
-            "output/004-DMP-Project/v2.0.4/assets/workspace.png"
-          ]
-        },
-        {
-          "version": "v2.0.5",
-          "marp": "marp/004-DMP-Project/v2.0.5/slides.md",
-          "output": "output/004-DMP-Project/v2.0.5/slides.html",
-          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
-          "slideCount": 32,
-          "marpAssets": [
-            "marp/004-DMP-Project/v2.0.5/assets/invoke_history.png",
-            "marp/004-DMP-Project/v2.0.5/assets/model.png",
-            "marp/004-DMP-Project/v2.0.5/assets/rag_enbedding.png",
-            "marp/004-DMP-Project/v2.0.5/assets/tool_center.png",
-            "marp/004-DMP-Project/v2.0.5/assets/workspace.png"
-          ],
-          "outputAssets": [
-            "output/004-DMP-Project/v2.0.5/assets/invoke_history.png",
-            "output/004-DMP-Project/v2.0.5/assets/model.png",
-            "output/004-DMP-Project/v2.0.5/assets/rag_enbedding.png",
-            "output/004-DMP-Project/v2.0.5/assets/tool_center.png",
-            "output/004-DMP-Project/v2.0.5/assets/workspace.png"
           ]
         }
       ]
