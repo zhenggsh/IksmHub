@@ -2,7 +2,7 @@
   "repo": "zhenggsh/IksmHub",
   "branch": "master",
   "htmlPreviewPrefix": "https://htmlpreview.github.io/?",
-  "note": "清单按 master 真实目录。2026-12-16：同步各仓 intro；PIS 默认 v1.3.0；OAP 默认 v1.1.0（含运维与新截图）；新增 07 OBA v1.0.0。规范见 docs/marp-slide-norms.md。 2026-12-16: DMP intro@bd09b7f → marp/output 004 v1.1.0 (3.5 知识库). 2026-12-18: SLIDE-STANDARD.md; DMP 004 default v1.2.0. 2026-12-19: DMP 004 default v2.0.2 (titles follow DMP_intro.md). 2026-12-19: DMP 004 default v2.0.3 (short image+text pages use 70/30 split).",
+  "note": "清单按 master 真实目录。2026-12-16：同步各仓 intro；PIS 默认 v1.3.0；OAP 默认 v1.1.0（含运维与新截图）；新增 07 OBA v1.0.0。规范见 docs/marp-slide-norms.md。 2026-12-16: DMP intro@bd09b7f → marp/output 004 v1.1.0 (3.5 知识库). 2026-12-18: SLIDE-STANDARD.md; DMP 004 default v1.2.0. 2026-12-19: DMP 004 default v2.0.2 (titles follow DMP_intro.md). 2026-12-19: DMP 004 default v2.0.3 (short image+text pages use 70/30 split). 2026-12-19: DMP 004 default v2.0.4 (image and text bottoms aligned).",
   "themes": [
     {
       "id": "01",
@@ -106,9 +106,9 @@
         {
           "title": "DMP · Dive Model Platform 系统介绍",
           "path": "iksm/04-DMP-Project/DMP_intro.md",
-          "html": "output/004-DMP-Project/v2.0.3/slides.html",
+          "html": "output/004-DMP-Project/v2.0.4/slides.html",
           "deckId": "004",
-          "version": "v2.0.3",
+          "version": "v2.0.4",
           "exports": [
             {
               "version": "v1.0.0",
@@ -137,6 +137,10 @@
             {
               "version": "v2.0.3",
               "html": "output/004-DMP-Project/v2.0.3/slides.html"
+            },
+            {
+              "version": "v2.0.4",
+              "html": "output/004-DMP-Project/v2.0.4/slides.html"
             }
           ]
         }
@@ -533,6 +537,27 @@
             "output/004-DMP-Project/v2.0.3/assets/rag_enbedding.png",
             "output/004-DMP-Project/v2.0.3/assets/tool_center.png",
             "output/004-DMP-Project/v2.0.3/assets/workspace.png"
+          ]
+        },
+        {
+          "version": "v2.0.4",
+          "marp": "marp/004-DMP-Project/v2.0.4/slides.md",
+          "output": "output/004-DMP-Project/v2.0.4/slides.html",
+          "iksmSource": "iksm/04-DMP-Project/DMP_intro.md",
+          "slideCount": 32,
+          "marpAssets": [
+            "marp/004-DMP-Project/v2.0.4/assets/invoke_history.png",
+            "marp/004-DMP-Project/v2.0.4/assets/model.png",
+            "marp/004-DMP-Project/v2.0.4/assets/rag_enbedding.png",
+            "marp/004-DMP-Project/v2.0.4/assets/tool_center.png",
+            "marp/004-DMP-Project/v2.0.4/assets/workspace.png"
+          ],
+          "outputAssets": [
+            "output/004-DMP-Project/v2.0.4/assets/invoke_history.png",
+            "output/004-DMP-Project/v2.0.4/assets/model.png",
+            "output/004-DMP-Project/v2.0.4/assets/rag_enbedding.png",
+            "output/004-DMP-Project/v2.0.4/assets/tool_center.png",
+            "output/004-DMP-Project/v2.0.4/assets/workspace.png"
           ]
         }
       ]
