@@ -173,15 +173,25 @@
     },
     {
       "id": "06",
-      "name": "知识通",
+      "name": "数学通",
       "path": "iksm/06-math-Project",
       "documents": [
         {
-          "title": "知识通系统介绍",
+          "title": "数学通（math-learning-system）系统介绍",
           "path": "iksm/06-math-Project/math_intro.md",
-          "html": "output/006-math-Project/v1.0.0/slides.html",
+          "html": "output/006-math-Project/v2.0.1/slides.html",
           "deckId": "006",
-          "version": "v1.0.0"
+          "version": "v2.0.1",
+          "exports": [
+            {
+              "version": "v1.0.0",
+              "html": "output/006-math-Project/v1.0.0/slides.html"
+            },
+            {
+              "version": "v2.0.1",
+              "html": "output/006-math-Project/v2.0.1/slides.html"
+            }
+          ]
         }
       ],
       "files": [
@@ -477,7 +487,7 @@
     },
     {
       "id": "006",
-      "name": "知识通",
+      "name": "数学通",
       "marpPath": "marp/006-math-Project",
       "outputPath": "output/006-math-Project",
       "versions": [
@@ -524,6 +534,27 @@
             "output/006-math-Project/v1.0.0/assets/study_mindmap.png",
             "output/006-math-Project/v1.0.0/assets/study_treeview.png",
             "output/006-math-Project/v1.0.0/assets/two-levels.png"
+          ]
+        },
+        {
+          "version": "v2.0.1",
+          "marp": "marp/006-math-Project/v2.0.1/slides.md",
+          "output": "output/006-math-Project/v2.0.1/slides.html",
+          "iksmSource": "iksm/06-math-Project/math_intro.md",
+          "slideCount": 22,
+          "marpAssets": [
+            "marp/006-math-Project/v2.0.1/assets/ai_assistant2.png",
+            "marp/006-math-Project/v2.0.1/assets/ai_study.png",
+            "marp/006-math-Project/v2.0.1/assets/book_details.png",
+            "marp/006-math-Project/v2.0.1/assets/books.png",
+            "marp/006-math-Project/v2.0.1/assets/study_treeview.png"
+          ],
+          "outputAssets": [
+            "output/006-math-Project/v2.0.1/assets/ai_assistant2.png",
+            "output/006-math-Project/v2.0.1/assets/ai_study.png",
+            "output/006-math-Project/v2.0.1/assets/book_details.png",
+            "output/006-math-Project/v2.0.1/assets/books.png",
+            "output/006-math-Project/v2.0.1/assets/study_treeview.png"
           ]
         }
       ]
