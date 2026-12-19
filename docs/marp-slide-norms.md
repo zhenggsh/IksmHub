@@ -1,4 +1,4 @@
-# IksmHub Marp / HTML 胶片规范（2026-12-16）
+# IksmHub Marp / HTML 胶片规范（2026-12-19）
 
 > 内容取舍与叙事标准见仓库根目录 [SLIDE-STANDARD.md](../SLIDE-STANDARD.md)。本文件只保留视觉与导出细则。
 
@@ -45,12 +45,62 @@ version: vX.Y.Z
 
 每页（非封面）固定三层：
 
-1. **标题** `.title`：左上；章号用 `<span class="no">0N</span>`（青色）；左侧竖条渐变青→紫。
+1. **标题** `.title`：左上；编号用 `<span class="no">`（青色），章页写 intro 的 `X`，小节页写 `x.x`；标题文字用 intro 原名。左侧竖条渐变青→紫。
 2. **题眼** `.gist`：标题下 2～3 行概括；关键词用 `<em>`（默认青），语义色：`.p` 紫、`.g` 绿、`.o` 橙、`.r` 红。
 3. **内容** `.content`：`margin: 156px 64px 78px; height: 486px`。
-4. **注释** `.note`：底栏细线上方；`<b>要点：</b>` 后跟补充说明、下一页预告或溯源。
+4. **注释** `.note`：底栏细线上方；`<b>要点：</b>` 后只跟与系统相关、且能在 intro 找到依据的一句边界。
 
-配图整页用 `<!-- _class: shot -->`：内容区抬高、图居中；界面截图加 `class="ui"`（圆角+青边+阴影）。
+只有截图、没有并排短文时，用 `<!-- _class: shot -->`：内容区抬高、图居中；界面截图加 `class="ui"`（圆角+青边+阴影）。
+
+同一小节既有配图又有短文时，用 `.media-split`：左图约 70%，右文约 30%。图片顶边与文字顶边对齐。文字较长时分页，不硬塞进右栏。
+
+```html
+<div class="content">
+  <div class="media-split">
+    <div class="media"><img class="ui" src="assets/example.png" alt="界面" /></div>
+    <div class="copy"><div class="card"><h4>要点</h4><p>短说明。</p></div></div>
+  </div>
+</div>
+```
+
+```css
+.media-split {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 18px;
+  height: 100%;
+  align-items: stretch;
+}
+.media-split .media {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.media-split .media img.ui {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
+  border-radius: 10px;
+  border: 1px solid rgba(127,233,255,.28);
+  box-shadow: 0 18px 48px rgba(0,0,0,.45);
+}
+.media-split .copy {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+```
 
 ## 4. 版式组件
 
@@ -67,7 +117,8 @@ version: vX.Y.Z
 
 - `.content` 直接子元素依次 `fadeUp`（每项 delay +0.1s）。
 - 一页一事：题眼说清「这一页只讲什么」；细节进卡片/列表，不堆长文。
-- 截图页：题眼极短 + 大图；说明进 `.note`。
+- 整页截图：题眼极短 + 大图；说明进 `.note`。
+- 图文同页：左图右文，顶边对齐；右栏用卡片写短说明。
 - 页脚 `.note` 仅写与系统相关的一句边界（须能在 intro 找到依据）；版本与溯源写在 Git 提交与 catalog，不写在胶片上（见 SLIDE-STANDARD.md）。
 
 ## 6. HTML 导出要求

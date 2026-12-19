@@ -92,14 +92,14 @@ marp marp/<ID>/vX.Y.Z/slides.md -o output/<ID>/vX.Y.Z/slides.html --html
 
 1. 确认知识已存在于 `iksm/`，否则先在 iksm 中沉淀知识并提交。
 2. 在 `marp/` 取下一个空闲 ID，创建 `marp/<ID>-<主题简称>/v1.0.0/`。
-3. 编写 Marp 文件，front-matter 写明 `iksm-source`。
+3. 编写 Marp 文件，front-matter 写明 `iksm-source`。内容与标题遵循根目录 `SLIDE-STANDARD.md`，版式遵循 `docs/marp-slide-norms.md`。
 4. 导出到 `output/<ID>/v1.0.0/`。
 5. 分两次提交：`marp(<ID>): release v1.0.0` 与 `output(<ID>): export v1.0.0`。
 
 ### 3.2 修改已有 Slide
 
 1. 打开对应 `marp/<ID>/vX.Y.Z/` 源文件。
-2. 递增版本号（文案/样式修正用修订号；新增内容用次版本；重构结构用主版本），创建新 `vX.Y.Z'` 目录复制改进源文件。
+2. 递增版本号（文案/样式修正用修订号；新增内容用次版本；重构结构用主版本），创建新 `vX.Y.Z'` 目录复制改进源文件。内容与标题遵循根目录 `SLIDE-STANDARD.md`，版式遵循 `docs/marp-slide-norms.md`。
 3. 若知识本身有误，先改 `iksm/` 并提交，再更新 slide 的 `iksm-source` 指向。
 4. 导出到新版本 output 目录，按提交信息规范提交并推送。
 
