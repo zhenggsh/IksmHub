@@ -1,9 +1,10 @@
 # AOS（Agent Operation System）系统介绍
 
-> 文档版本：V1.0
-> 编制日期：2026-11-09
+> 来源：zhenggsh/AOS `mydoc/AOS_intro.md`（master，commit `680bf45ffed8dbb506191077706ac0775c82c13a`，提交说明「feat: add RAG knowledge base retrieval」，2026-12-21 22:02 Asia/Shanghai；文档版本 V1.0，编制日期 2026-11-09）
 > 适用读者：产品、架构、后端、前端、平台工程、安全与测试人员
 > 上位文档：《AOS（Agent Operation System）企业级智能体平台设计——基于 Qwen Code CLI》V1.2、《AOS MVP 系统生成实施规范》V1.0
+> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。三段 mermaid 源码按上游原文保留（分层架构图已按上游加入 RAG Worker）。配图沿用本目录 `files/`（与上游 `mydoc/files/` 同一套截图，树 `054d257b26103c72a2ab0c57e7c4f2ae38986773`，本次不重写），正文两处图片使用从本文件可解析的相对路径。§1.2 第 3 点句末「支持计费数据支持！！。」按原文收录，不扩写成计费系统。§1.4 写明现已包含租户 RAG 知识库（五类切分、向量索引、多库检索、Rerank、REST 工具与 Python Skill）；其余暂不交付的能力标为未实现。不补充上游未写的功能，也不把建设目标写成已交付能力。
+> 配图：`files/定义中心-测试.png`、`files/运行中心-运行.png` 为正文引用。`files/定义中心-模型.png` 为同目录相关截图，正文未引用，不单列成一节。
 
 本文用于整体介绍 AOS 系统：先说明建设背景与目标，再逐模块说明四个组成部分的职责与边界，最后给出系统架构、目录结构、技术栈、运行与维护和核心数据结构。
 
@@ -61,7 +62,7 @@ http://127.0.0.1:3000/run/embed/agents/b027ed98-1a8c-4f12-bd16-aa659ea00c21?conv
 
 ### 1.4 首版边界
 
-AOS MVP 聚焦基础闭环的完整实现，**不交付**多 Agent 自动编排、Plan-Execute、Reflexive Agent、RAG、企业长期记忆、Workflow、跨 Runner 高可用、Responses API 以及 Anthropic／Gemini 原生协议。数据模型保留 `pattern`、`protocol` 等扩展字段，但 API 拒绝非 MVP 值，不显示为已可用功能。
+AOS MVP 聚焦基础闭环的完整实现，现已包含租户 RAG 知识库（五类切分、向量索引、多库检索、Rerank、REST 工具与 Python Skill）。其余暂不交付多 Agent 自动编排、Plan-Execute、Reflexive Agent、企业长期记忆、Workflow、跨 Runner 高可用、Responses API 以及 Anthropic／Gemini 原生协议。数据模型保留 `pattern`、`protocol` 等扩展字段，但 API 拒绝非 MVP 值，不显示为已可用功能。
 
 ---
 
@@ -91,6 +92,7 @@ flowchart LR
 | Provider／模型管理 | 维护「怎么连」（Provider 连接与鉴权）与「是什么、能干什么」（Model 身份、能力、默认生成参数）两级归属；凭证仅密文入库 |
 | 工具注册 | REST、MCP（stdio／HTTP／SSE）工具注册、版本、试运行与文件化调用留痕 |
 | Skill 管理 | 上传、校验、版本、绑定、原子同步与漂移检测 |
+| RAG 知识库 | 多文件上传、五类切分、全库快照索引、停止索引、Embedding 配置重建、多库检索、工具与 Python Skill 封装 |
 | Agent 定义 | 草稿编辑、配置版本、绑定模型／工具／Skill、生成参数「模型默认 ⊕ Agent 覆盖」 |
 | 开发测试 | 在定义中心内直接发起测试会话；可选执行档位 **快速／完整**（压低或保留工具／轮次预算），查看结构化调用链 |
 | 发布 | 版本化发布为不可变 Agent Package，支持激活与回滚 |
@@ -171,6 +173,7 @@ flowchart TB
         APPROVAL[审批代理<br/>Hook 内同步等待决定]
         MOCK[独立 Mock LLM]
         SBX[Qwen 沙箱 / dev_host 引擎]
+        RAGW[RAG Worker<br/>全库索引与版本激活]
     end
 
     subgraph D[持久化与基础设施]
@@ -192,6 +195,8 @@ flowchart TB
     DEF --> FS
     API --> DB
     EXEC --> DB
+    RAGW --> DB
+    RAGW --> FS
     GW --> DB
 ```
 
@@ -205,6 +210,11 @@ flowchart TB
 | `gateway` | 18080 | 模型网关：以短期令牌换取真实上游凭证，采集原始报文 |
 | `approval` | 18081 | 审批代理：在 Hook 内等待并返回明确的允许／拒绝 |
 | `mock` | 18082 | 独立 Mock LLM（OpenAI 兼容，用于无 Qwen/Docker 环境验证） |
+| `rag_worker` | 无 | RAG 全库索引常驻 Worker：持续领取数据库队列任务，不暴露 HTTP |
+
+RAG Worker 不需要随每个任务手工启动。它在系统启动时运行一次，持续轮询并处理后续索引；任务状态保存在数据库中，进程重启后可继续领取仍处于 `QUEUED` 的任务。`RUNNING` 任务支持协作停止，取消不会激活不完整索引。
+
+技术上可以把 Worker 轮询嵌入 FastAPI 生命周期，与 Run Executor 共用后台进程；当前实现选择独立进程，以避免 `--reload` 或多实例启动产生重复 Worker，并隔离长时间 Embedding 调用、崩溃恢复和数据库锁竞争。生产环境继续使用独立 `rag_worker` 服务；若未来增加内嵌模式，必须同时处理多实例互斥、优雅停止和任务对账。
 
 
 
@@ -338,6 +348,8 @@ f:\12-PROGRAM\AOS
     │   │   ├── events.py         EventStore（文件事实源 + DB 投影）
     │   │   ├── executor.py       后台 asyncio Run 执行器
     │   │   ├── qwen.py           Qwen Headless 适配（argv/env/退出码映射）
+    │   │   ├── rag_*.py          RAG 切分、向量、索引、检索、工具授权与 Skill
+    │   │   ├── rag_worker.py     常驻 RAG 索引 Worker
     │   │   ├── mock_llm.py       OpenAI 兼容 Mock LLM
     │   │   ├── run_summary.py    调用链/过程摘要构建（build_trace）
     │   │   ├── errors.py         统一错误码与处理
@@ -347,7 +359,7 @@ f:\12-PROGRAM\AOS
     │   │   │                     mock_service ops
     │   │   ├── runner/           独立 Runner 主循环
     │   │   └── ops/              doctor / drain / restore_check
-    │   ├── migrations/           Alembic 迁移（0001 基线、0002 二级模型配置）
+    │   ├── migrations/           Alembic 迁移（0001 基线 → 0004 RAG 待重建配置）
     │   └── tests/                unittest（test_mvp、dev_host、安全等）
     ├── src/                      三中心 React 控制台
     │   ├── pages/define/         Agents Providers Tools Skills Packages TestConsole
@@ -421,24 +433,56 @@ f:\12-PROGRAM\AOS
 
 **建议固定 `AOS_CREDENTIAL_KEK`**：未显式设置时开发重启会轮换进程内随机 KEK，已存上游密钥会解不开，需到定义中心重新保存 API Key。
 
-### 6.1 日常开发（Mock，不调上游）
+### 6.1 最终本地启动（Agent + RAG，推荐）
 
-先开后台，再开前台。页面上会显示 `MOCK`。
+以下以当前 worktree 为例；其他环境只需修改 `$app`。需要启动一次 RAG Worker，而不是每个索引任务都执行一次。API、Worker 与前端三个终端均需保持运行。
 
 ```powershell
-# 终端 1 · 后台
+# 公共路径与共享配置：API 和 Worker 必须使用相同数据库、数据目录与 KEK
+$app = "E:\Users\zhenggsh\orca\workspace\AOS\add-rag\app"
+$env:AOS_DATABASE_URL = "sqlite:///$app/data/aos-preview.db"
+$env:AOS_DATA_ROOT = "$app/data/agent-data"
+$env:AOS_TOKEN_PEPPER = "local-test-pepper-0123456789abcdef"
 $env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
-python -m uvicorn app.main:app --app-dir backend --reload --port 8000
-
-# 终端 2 · 前台
-npm run dev
+$env:AOS_SESSION_SECRET = "local-test-session-0123456789abcdef"
+$env:AOS_MOCK_LLM_ENABLED = "true"
 ```
 
-| 中心 | 地址 |
+```powershell
+# 终端 1 · API：先执行真实 Alembic 迁移，再启动 API 与 Run Executor
+cd "$app\backend"
+$env:AOS_EXECUTOR_ENABLED = "true"
+$env:AOS_DEV_HOST_EXECUTION = "true"       # 仅本机联调；纯 Mock 可设为 false
+$env:AOS_QWEN_VERSION = (qwen --version).Trim()
+$env:AOS_QWEN_REQUIRED = "false"           # dev_host 与 QWEN_REQUIRED=true 互斥
+python -m app.migrate
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+```powershell
+# 终端 2 · RAG Worker：启动一次并常驻，后续索引任务自动领取
+# 在新终端中重新执行上面的公共路径与共享配置，然后：
+cd "$app\backend"
+$env:AOS_EXECUTOR_ENABLED = "false"
+python -m app.rag_worker
+```
+
+```powershell
+# 终端 3 · 前端：三中心共用同一 Vite 服务，不固定 VITE_CENTER
+cd $app
+Remove-Item Env:VITE_CENTER -ErrorAction SilentlyContinue
+npm run dev -- --host 127.0.0.1 --port 3000
+```
+
+访问：
+
+| 功能 | 地址 |
 | --- | --- |
-| 运行中心 | http://localhost:3000/index.html |
-| 定义中心 | http://localhost:3000/definition.html |
-| 运维中心 | http://localhost:3000/ops.html |
+| 定义中心知识库 | http://127.0.0.1:3000/define/knowledge-bases |
+| Provider 与模型 | http://127.0.0.1:3000/define/providers |
+| 运行中心 Agent | http://127.0.0.1:3000/run/agents |
+
+Worker 没有任务时会持续等待，不需要重复启动。停止 Worker 后，新建索引会保持 `QUEUED`；重新启动后会自动领取。修改 Worker 代码后需要重启该进程。Compose 生产基线已包含 `aos-rag-worker`，由 Compose 统一管理，无需手工另开终端。
 
 ### 6.2 联调真实模型（本机有 qwen、无 Docker）
 
@@ -448,7 +492,7 @@ npm run dev
 # 终端 1 · 后台（热重载，改代码自动重启）
 $env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
 $env:AOS_DEV_HOST_EXECUTION = "true"
-$env:AOS_QWEN_VERSION = "0.26.4"   # 改成 qwen --version 的实际输出
+$env:AOS_QWEN_VERSION = "0.30.0"   # 改成 qwen --version 的实际输出
 $env:Path = "$env:LOCALAPPDATA\qwen-code\bin;" + $env:Path
 python -m uvicorn app.main:app --app-dir backend --reload --port 8000
 
