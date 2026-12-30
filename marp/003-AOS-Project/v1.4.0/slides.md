@@ -179,9 +179,11 @@ pre.cmd {
   font-size: 12.5px;
   line-height: 1.4;
   color: #d7e4ff;
-  word-break: break-all;
+  word-break: break-word;
+  overflow-wrap: anywhere;
   font-family: Consolas, "WenQuanYi Micro Hei Mono", monospace;
 }
+.cols.even .col-l, .cols.even .col-r { flex: 1 1 0; }
 </style>
 
 <!-- _class: cover -->
@@ -858,7 +860,7 @@ pre.cmd {
 <div class="content">
 <div class="cols">
   <div class="col-l">
-    <div class="card" style="height:100%;">
+    <div class="card">
       <h4>公共路径与共享配置</h4>
       <pre class="cmd">$app = "E:\Users\zhenggsh\orca\workspace\AOS\add-rag\app"
 $env:AOS_DATABASE_URL = "sqlite:///$app/data/aos-preview.db"
@@ -887,29 +889,25 @@ $env:AOS_EXECUTOR_ENABLED = "true"</pre>
 <div class="gist">先迁移，再在 <em>127.0.0.1:8000</em> 拉起 API。执行方式按场景设置：<em class="g">纯 Mock</em>，或<em class="o">真实 Qwen 联调（dev_host）</em>。</div>
 
 <div class="content">
-<div class="vlist">
-  <div class="cols" style="height:auto;">
-    <div class="col-l">
-      <div class="card">
-        <h4>迁移并启动</h4>
-        <pre class="cmd">cd "$app\backend"
+<div class="cols even">
+  <div class="col-l vlist">
+    <div class="card slim">
+      <h4>迁移并启动</h4>
+      <pre class="cmd">cd "$app\backend"
 python -m app.migrate
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</pre>
-      </div>
     </div>
-    <div class="col-r">
-      <div class="card" style="height:100%;">
-        <h4>按场景设置</h4>
-        <pre class="cmd"># 场景 A · 纯 Mock
+    <div class="card slim">
+      <h4>按场景设置</h4>
+      <pre class="cmd"># 场景 A · 纯 Mock
 $env:AOS_DEV_HOST_EXECUTION = "false"
 # 场景 B · 真实 Qwen 联调
 $env:AOS_DEV_HOST_EXECUTION = "true"
 $env:AOS_QWEN_VERSION = (qwen --version).Trim()
 $env:AOS_QWEN_REQUIRED = "false"</pre>
-      </div>
     </div>
   </div>
-  <div class="grid" style="height:auto;">
+  <div class="col-r vlist">
     <div class="card slim"><h4>版本与 PATH</h4><p>AOS_QWEN_VERSION 须与 qwen --version 一致。Qwen 不在 PATH 时，把安装目录的 bin 加进去。Windows 常见：%LOCALAPPDATA%\qwen-code\bin。</p></div>
     <div class="card slim o"><h4>热重载</h4><p>开发可用 --reload。长 Run 或延迟测试建议去掉，避免改文件时中断连接。</p></div>
     <div class="card slim r"><h4>密钥失效</h4><p>KEK 变化导致密钥解不开时，到定义中心重新保存一次上游 API Key。</p></div>
@@ -927,7 +925,7 @@ $env:AOS_QWEN_REQUIRED = "false"</pre>
 <div class="content">
 <div class="cols">
   <div class="col-l">
-    <div class="card" style="height:100%;">
+    <div class="card">
       <h4>启动一次即可</h4>
       <pre class="cmd">cd "$app\backend"
 $env:AOS_EXECUTOR_ENABLED = "false"
@@ -951,9 +949,9 @@ python -m app.rag_worker</pre>
 <div class="gist">方式 A 是 <em>Vite 开发模式</em>，推荐连续改前端。方式 B 是<em class="o">后端静态预览</em>，用于交付或接近生产，访问的是 <em>:8000</em>。</div>
 
 <div class="content">
-<div class="cols">
+<div class="cols even">
   <div class="col-l">
-    <div class="card" style="height:100%;">
+    <div class="card">
       <h4>方式 A · Vite 开发模式</h4>
       <p>三中心共用同一服务，不固定 VITE_CENTER。支持热更新，无需每次构建。</p>
       <pre class="cmd">cd $app
@@ -965,7 +963,7 @@ npm run dev -- --host 127.0.0.1 --port 3000</pre>
     </div>
   </div>
   <div class="col-r">
-    <div class="card o" style="height:100%;">
+    <div class="card o">
       <h4>方式 B · 后端静态预览</h4>
       <p>先构建，再设置静态目录并启动 API。前端改完要重新 npm run build，并强制刷新。</p>
       <pre class="cmd">cd $app
@@ -987,9 +985,9 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</pre>
 <div class="gist">测试页可选执行底座 <em>qwen_cli</em> 或 <em>direct_llm</em>。快速／完整只对 qwen_cli 有意义。延迟探测要先按上文开好 <em class="o">dev_host</em> 后台。</div>
 
 <div class="content">
-<div class="cols">
+<div class="cols even">
   <div class="col-l">
-    <div class="card" style="height:100%;">
+    <div class="card">
       <h4>定义中心测试</h4>
       <p>执行底座：qwen_cli 或 direct_llm。</p>
       <p>Qwen 档位：快速／完整。仅 qwen_cli 有意义。</p>
@@ -997,10 +995,13 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</pre>
     </div>
   </div>
   <div class="col-r">
-    <div class="card g" style="height:100%;">
+    <div class="card g">
       <h4>多用例延迟探测</h4>
       <p>需已按上文开好 dev_host 后台。</p>
-      <p class="url">python scripts/latency_probe.py --cases text,math,stock --profile quick --timeout 480 --json-out data/latency-report.json</p>
+      <pre class="cmd">python scripts/latency_probe.py
+--cases text,math,stock
+--profile quick --timeout 480
+--json-out data/latency-report.json</pre>
     </div>
   </div>
 </div>
