@@ -1,9 +1,9 @@
 # AOS（Agent Operation System）系统介绍
 
-> 来源：zhenggsh/AOS `mydoc/AOS_intro.md`（master，commit `680bf45ffed8dbb506191077706ac0775c82c13a`，提交说明「feat: add RAG knowledge base retrieval」，2026-12-21 22:02 Asia/Shanghai；文档版本 V1.0，编制日期 2026-11-09）
+> 来源：zhenggsh/AOS `mydoc/AOS_intro.md`（master，commit `393aa7c60498c47d4d1a7876638d881363bd3df5`，提交说明「startup combine」，2026-12-29 22:35 Asia/Shanghai；文档版本 V1.0，编制日期 2026-11-09）
 > 适用读者：产品、架构、后端、前端、平台工程、安全与测试人员
 > 上位文档：《AOS（Agent Operation System）企业级智能体平台设计——基于 Qwen Code CLI》V1.2、《AOS MVP 系统生成实施规范》V1.0
-> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。三段 mermaid 源码按上游原文保留（分层架构图已按上游加入 RAG Worker）。配图沿用本目录 `files/`（与上游 `mydoc/files/` 同一套截图，树 `054d257b26103c72a2ab0c57e7c4f2ae38986773`，本次不重写），正文两处图片使用从本文件可解析的相对路径。§1.2 第 3 点句末「支持计费数据支持！！。」按原文收录，不扩写成计费系统。§1.4 写明现已包含租户 RAG 知识库（五类切分、向量索引、多库检索、Rerank、REST 工具与 Python Skill）；其余暂不交付的能力标为未实现。不补充上游未写的功能，也不把建设目标写成已交付能力。
+> 收录说明：按 IksmHub 知识条目收录，章节顺序与上游一致。三段 mermaid 源码按上游原文保留（分层架构图已按上游加入 RAG Worker）。配图沿用本目录 `files/`（与上游 `mydoc/files/` 同一套截图，树 `054d257b26103c72a2ab0c57e7c4f2ae38986773`，本次不重写），正文两处图片使用从本文件可解析的相对路径。§1.2 第 3 点句末「支持计费数据支持！！。」按原文收录，不扩写成计费系统。§1.4 写明现已包含租户 RAG 知识库（五类切分、向量索引、多库检索、Rerank、REST 工具与 Python Skill）；其余暂不交付的能力标为未实现。本次相对 commit `680bf45ffed8dbb506191077706ac0775c82c13a` 仅 §6 变更：6.1 改为「统一本地启动（Agent + RAG）」，原 6.2 真实模型联调并入该流程，新增后端静态预览启动，后续小节重编号为 6.2–6.4。不补充上游未写的功能，也不把建设目标写成已交付能力。
 > 配图：`files/定义中心-测试.png`、`files/运行中心-运行.png` 为正文引用。`files/定义中心-模型.png` 为同目录相关截图，正文未引用，不单列成一节。
 
 本文用于整体介绍 AOS 系统：先说明建设背景与目标，再逐模块说明四个组成部分的职责与边界，最后给出系统架构、目录结构、技术栈、运行与维护和核心数据结构。
@@ -433,9 +433,9 @@ f:\12-PROGRAM\AOS
 
 **建议固定 `AOS_CREDENTIAL_KEK`**：未显式设置时开发重启会轮换进程内随机 KEK，已存上游密钥会解不开，需到定义中心重新保存 API Key。
 
-### 6.1 最终本地启动（Agent + RAG，推荐）
+### 6.1 统一本地启动（Agent + RAG）
 
-以下以当前 worktree 为例；其他环境只需修改 `$app`。需要启动一次 RAG Worker，而不是每个索引任务都执行一次。API、Worker 与前端三个终端均需保持运行。
+以下以当前 worktree 为例；其他环境只需修改 `$app`。启动流程统一为：**公共配置 → 迁移与 API → 独立 RAG Worker → 前端**。API、Worker 与前端三个终端均需保持运行。
 
 ```powershell
 # 公共路径与共享配置：API 和 Worker 必须使用相同数据库、数据目录与 KEK
@@ -446,69 +446,66 @@ $env:AOS_TOKEN_PEPPER = "local-test-pepper-0123456789abcdef"
 $env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
 $env:AOS_SESSION_SECRET = "local-test-session-0123456789abcdef"
 $env:AOS_MOCK_LLM_ENABLED = "true"
+$env:AOS_EXECUTOR_ENABLED = "true"
 ```
 
+#### 第一步：迁移并启动 API
+
 ```powershell
-# 终端 1 · API：先执行真实 Alembic 迁移，再启动 API 与 Run Executor
 cd "$app\backend"
-$env:AOS_EXECUTOR_ENABLED = "true"
-$env:AOS_DEV_HOST_EXECUTION = "true"       # 仅本机联调；纯 Mock 可设为 false
-$env:AOS_QWEN_VERSION = (qwen --version).Trim()
-$env:AOS_QWEN_REQUIRED = "false"           # dev_host 与 QWEN_REQUIRED=true 互斥
 python -m app.migrate
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
+按场景设置 API 的执行方式：
+
 ```powershell
-# 终端 2 · RAG Worker：启动一次并常驻，后续索引任务自动领取
-# 在新终端中重新执行上面的公共路径与共享配置，然后：
+# 场景 A · 纯 Mock：无真实 Qwen / Docker
+$env:AOS_DEV_HOST_EXECUTION = "false"
+
+# 场景 B · 真实 Qwen 联调（dev_host）：使用本机实际版本
+$env:AOS_DEV_HOST_EXECUTION = "true"
+$env:AOS_QWEN_VERSION = (qwen --version).Trim()
+$env:AOS_QWEN_REQUIRED = "false"
+```
+
+`AOS_QWEN_VERSION` 须与 `qwen --version` 一致；本机 Qwen 不在 PATH 时，将安装目录的 `bin` 加入 PATH（Windows 常见：`%LOCALAPPDATA%\qwen-code\bin`）。开发热重载可使用 `--reload`；长 Run 或延迟测试建议去掉 `--reload`，避免改文件时中断连接。密钥曾因 KEK 变化失效时，到定义中心重新保存一次上游 API Key。
+
+#### 第二步：启动独立 RAG Worker
+
+在新终端中重新执行公共路径与共享配置，然后启动一次并常驻，后续索引任务自动领取：
+
+```powershell
 cd "$app\backend"
 $env:AOS_EXECUTOR_ENABLED = "false"
 python -m app.rag_worker
 ```
 
+Worker 不合并进 API 进程。没有任务时会持续等待，不需要重复启动；停止后，新建索引保持 `QUEUED`，重新启动后会自动领取。修改 Worker 代码后需要重启该进程。Compose 生产基线已包含 `aos-rag-worker`，由 Compose 统一管理。
+
+#### 第三步：选择前端启动方式
+
+**方式 A · Vite 开发模式（推荐连续改前端）**：三中心共用同一服务，不固定 `VITE_CENTER`，支持热更新，无需每次构建。
+
 ```powershell
-# 终端 3 · 前端：三中心共用同一 Vite 服务，不固定 VITE_CENTER
 cd $app
 Remove-Item Env:VITE_CENTER -ErrorAction SilentlyContinue
 npm run dev -- --host 127.0.0.1 --port 3000
 ```
 
-访问：
+访问：`http://127.0.0.1:3000/define/knowledge-bases`、`http://127.0.0.1:3000/define/providers`、`http://127.0.0.1:3000/run/agents`。
 
-| 功能 | 地址 |
-| --- | --- |
-| 定义中心知识库 | http://127.0.0.1:3000/define/knowledge-bases |
-| Provider 与模型 | http://127.0.0.1:3000/define/providers |
-| 运行中心 Agent | http://127.0.0.1:3000/run/agents |
-
-Worker 没有任务时会持续等待，不需要重复启动。停止 Worker 后，新建索引会保持 `QUEUED`；重新启动后会自动领取。修改 Worker 代码后需要重启该进程。Compose 生产基线已包含 `aos-rag-worker`，由 Compose 统一管理，无需手工另开终端。
-
-### 6.2 联调真实模型（本机有 qwen、无 Docker）
-
-`AOS_QWEN_VERSION` 须与 `qwen --version` 一致。若本机 `qwen` 不在默认 PATH，把安装目录的 `bin` 加进 PATH（Windows 常见：`%LOCALAPPDATA%\qwen-code\bin`）。启动后若密钥曾因 KEK 轮换失效，到定义中心重新保存一次上游 API Key；页面应显示 `DEV-HOST`。
+**方式 B · 后端静态预览（交付 / 接近生产）**：先构建，再设置静态目录并启动 API，访问 `:8000`。前端修改后需要重新 `npm run build` 并强制刷新。
 
 ```powershell
-# 终端 1 · 后台（热重载，改代码自动重启）
-$env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
-$env:AOS_DEV_HOST_EXECUTION = "true"
-$env:AOS_QWEN_VERSION = "0.30.0"   # 改成 qwen --version 的实际输出
-$env:Path = "$env:LOCALAPPDATA\qwen-code\bin;" + $env:Path
-python -m uvicorn app.main:app --app-dir backend --reload --port 8000
-
-# 终端 2 · 前台
-npm run dev
+cd $app
+npm run build
+cd "$app\backend"
+$env:AOS_PREVIEW_STATIC_DIR = "$app\dist"
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-**无热重载启动（推荐跑长测／延迟探测）**：`--reload` 在长 Run 中途改文件时可能卡死连接；压测或连续真实模型测试可去掉 `--reload`：
-
-```powershell
-$env:AOS_CREDENTIAL_KEK = "local-dev-kek-do-not-use-in-production"
-$env:AOS_DEV_HOST_EXECUTION = "true"
-$env:AOS_QWEN_VERSION = "0.26.3"
-$env:Path = "$env:LOCALAPPDATA\qwen-code\bin;" + $env:Path
-python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
-```
+访问：`http://127.0.0.1:8000/define/knowledge-bases`。
 
 **定义中心测试**：可选**执行底座**（`qwen_cli`｜`direct_llm`）与 **Qwen 档位**「快速／完整」（仅 `qwen_cli` 有意义；`execution_profile`：`quick`｜`full`）。
 
@@ -518,7 +515,7 @@ python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 python scripts/latency_probe.py --cases text,math,stock --profile quick --timeout 480 --json-out data/latency-report.json
 ```
 
-### 6.3 独立 Agent 包（不依赖 Web）
+### 6.2 独立 Agent 包（不依赖 Web）
 
 在已发布的 Agent 包根目录执行：
 
@@ -528,7 +525,7 @@ python bin/aos_agent.py run --stdin --output jsonl
 python bin/aos_agent.py chat
 ```
 
-### 6.4 构建静态包（交付／nginx，日常调试不用）
+### 6.3 构建静态包（交付／nginx，日常调试不用）
 
 ```powershell
 npm run build:definition   # → dist-definition/
@@ -536,7 +533,7 @@ npm run build:runtime      # → dist-runtime/
 npm run build:ops          # → dist-ops/
 ```
 
-### 6.5 查问题看哪里
+### 6.4 查问题看哪里
 
 | 场景 | 看哪里 |
 | --- | --- |
